@@ -17,6 +17,7 @@
 TESTS = ["HTTPErrorModuleTests"]
 
 E = "HTTPError.swift"
+C = "HTTPClientError.swift"
 
 MUTANTS = [
     Mutant("reasonphrase", E, '"\\(status.code)"', '"\\(status)"'),
@@ -27,4 +28,18 @@ MUTANTS = [
            'return "HTTPError(\\(details.joined(separator: ", ")))"', mode="stmt"),
     # The mutant before this one writes a second `", "`; the original's comes after it.
     Mutant("noseparatorspace", E, '", "', '","', nth=1),
+    Mutant("clientguardinverted", C, "response.status.kind == .clientError", "response.status.kind != .clientError"),
+    Mutant("clientguardserver", C, "response.status.kind == .clientError", "response.status.kind == .serverError"),
+    Mutant("clientequalsdata", C, "lhs.status == rhs.status", "lhs.data == rhs.data"),
+    Mutant("clientequalsalways", C, "lhs.status == rhs.status", "true"),
+    Mutant("clientpatternalways", C, "(error as? Self) == pattern", "true"),
+    Mutant("clientpaymentcode", C, 'HTTPResponse.Status(code: 402, reasonPhrase: "Payment Required")',
+           'HTTPResponse.Status(code: 403, reasonPhrase: "Payment Required")'),
+    Mutant("clientlockedcode", C, 'HTTPResponse.Status(code: 423, reasonPhrase: "Locked")',
+           'HTTPResponse.Status(code: 422, reasonPhrase: "Locked")'),
+    Mutant("clientdependencycode", C, 'HTTPResponse.Status(code: 424, reasonPhrase: "Failed Dependency")',
+           'HTTPResponse.Status(code: 425, reasonPhrase: "Failed Dependency")'),
+    Mutant("clientnamedcode", C, "Self(status: .notFound)", "Self(status: .gone)"),
+    Mutant("clientdatadropped", C, "self.data = data", "self.data = Data()", mode="stmt"),
+    Mutant("clienturlwrong", C, "self.url = url", "self.url = URL(fileURLWithPath: \"/\")", mode="stmt"),
 ]

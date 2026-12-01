@@ -153,7 +153,7 @@ MOCKING = "mockable/Mockable"
 # (name, group, description, dependencies)
 MODULES = [
     # Errors
-    ("HTTPErrorModule", "Errors", "The HTTPError protocol, and the errors HTTPClientError's and HTTPServerError's initializers throw for a status outside their class.", ["swift-http-types/HTTPTypes"]),
+    ("HTTPErrorModule", "Errors", "The HTTPError protocol, HTTPClientError for 4xx statuses, and the errors HTTPClientError's and HTTPServerError's initializers throw for a status outside their class.", ["swift-http-types/HTTPTypes"]),
 ]
 
 # Modules only iOS builds: SwiftUI views and what they draw with. Bazel builds them for the

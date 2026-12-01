@@ -5,7 +5,7 @@ import Foundation
 
 // A protocol over the two classes, rather than one error type for both, so a `catch` can take
 // either class alone (`catch let error as HTTPClientError`), and `any HTTPError` takes both.
-/// An error status a server answered with: an `HTTPClientError` (4xx) or an
+/// An error status a server answered with: an ``HTTPClientError`` (4xx) or an
 /// `HTTPServerError` (5xx).
 ///
 /// Catch `any HTTPError` to handle every error status in one place:
@@ -20,8 +20,8 @@ import Foundation
 public protocol HTTPError: Error, Hashable, Sendable, CustomStringConvertible {
     /// The error's status, which equality compares.
     var status: HTTPResponse.Status { get }
-    /// The request that was answered, as it was sent, after the request modifier ran; `nil` for a
-    /// constant such as `HTTPClientError.notFound`, which names a status to match.
+    /// The request that was answered, as it was sent; `nil` for a
+    /// constant such as ``HTTPClientError/notFound``, which names a status to match.
     var request: HTTPRequest? { get }
     /// The response that carried the status, with its header fields; `nil` for a constant.
     var response: HTTPResponse? { get }

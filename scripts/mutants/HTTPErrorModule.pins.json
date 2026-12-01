@@ -50,5 +50,79 @@
       "HTTPErrorTests/descriptionWithRequest()",
       "HTTPErrorTests/interpolationUsesDescription()"
     ]
+  },
+  "clientguardinverted": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorPropertyTests/initializerMatchesClientClass()",
+      "HTTPClientErrorTests/catchNamesConstant()",
+      "HTTPClientErrorTests/constantEqualsMadeError()",
+      "HTTPClientErrorTests/madeDescription()",
+      "HTTPClientErrorTests/madeFromClientStatus(code:)",
+      "HTTPClientErrorTests/madeFromOtherStatusThrows(code:)",
+      "HTTPClientErrorTests/madeFromUnregisteredCode()"
+    ]
+  },
+  "clientguardserver": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorPropertyTests/initializerMatchesClientClass()",
+      "HTTPClientErrorTests/catchNamesConstant()",
+      "HTTPClientErrorTests/constantEqualsMadeError()",
+      "HTTPClientErrorTests/madeDescription()",
+      "HTTPClientErrorTests/madeFromClientStatus(code:)",
+      "HTTPClientErrorTests/madeFromOtherStatusThrows(code:)",
+      "HTTPClientErrorTests/madeFromUnregisteredCode()"
+    ]
+  },
+  "clientequalsdata": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/catchNamesConstant()",
+      "HTTPClientErrorTests/constantEqualsMadeError()",
+      "HTTPClientErrorTests/differentStatusesNotEqual()"
+    ]
+  },
+  "clientequalsalways": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/catchSkipsOtherStatus()",
+      "HTTPClientErrorTests/differentStatusesNotEqual()"
+    ]
+  },
+  "clientpatternalways": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/catchSkipsOtherStatus()",
+      "HTTPClientErrorTests/catchSkipsOtherType()"
+    ]
+  },
+  "clientpaymentcode": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "clientlockedcode": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "clientdependencycode": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "clientnamedcode": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/catchNamesConstant()",
+      "HTTPClientErrorTests/catchSkipsOtherStatus()",
+      "HTTPClientErrorTests/constantEqualsMadeError()",
+      "HTTPClientErrorTests/differentStatusesNotEqual()"
+    ]
+  },
+  "clientdatadropped": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/madeFromClientStatus(code:)"
+    ]
+  },
+  "clienturlwrong": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/madeFromClientStatus(code:)"
+    ]
   }
 }

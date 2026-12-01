@@ -65,7 +65,7 @@ do {
 
 | Module | Holds |
 |---|---|
-| `HTTPErrorModule` | The `HTTPError` protocol, and the errors `NotClientErrorStatus` and `NotServerErrorStatus` |
+| `HTTPErrorModule` | The `HTTPError` protocol, `HTTPClientError` for 4xx statuses, and the errors `NotClientErrorStatus` and `NotServerErrorStatus` |
 
 ## Development
 
