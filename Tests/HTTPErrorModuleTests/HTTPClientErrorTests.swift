@@ -26,7 +26,7 @@ struct HTTPClientErrorTests {
         #expect(actual.url == expectedURL)
     }
 
-    @Test("An HTTPClientError from a status outside 400 through 499 throws NotClientErrorStatus", arguments: [100, 200, 399, 500, 599])
+    @Test("An HTTPClientError from a status outside 400 through 499 throws NotClientErrorStatus", arguments: [100, 200, 399, 500, 599, 600, 999])
     func madeFromOtherStatusThrows(code: Int) throws {
         let url = try #require(URL(string: "https://example.com/users"))
         let request = HTTPRequest(method: .get, url: url)

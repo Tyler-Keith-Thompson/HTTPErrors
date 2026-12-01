@@ -23,7 +23,7 @@ struct HTTPClientErrorPropertyTests {
 
         await propertyCheck(count: 500, input: seeds) { seed in
             var generator = Xoshiro256StarStar(seed: seed)
-            let code = generator.integer(in: 100 ... 599)
+            let code = generator.integer(in: 100 ... 999)
             let response = HTTPResponse(status: HTTPResponse.Status(code: code))
             let expected = (400 ... 499).contains(code)
 

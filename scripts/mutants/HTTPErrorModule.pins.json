@@ -124,5 +124,175 @@
     "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
       "HTTPClientErrorTests/madeFromClientStatus(code:)"
     ]
+  },
+  "clienthashdata": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/constantEqualsMadeError()"
+    ]
+  },
+  "clientstatusfixed": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/catchNamesConstant()",
+      "HTTPClientErrorTests/constantEqualsMadeError()",
+      "HTTPClientErrorTests/madeDescription()",
+      "HTTPClientErrorTests/madeFromClientStatus(code:)",
+      "HTTPClientErrorTests/madeFromUnregisteredCode()",
+      "HTTPServerErrorTests/caughtAsAnyHTTPError()"
+    ]
+  },
+  "clientrequestdropped": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/madeDescription()",
+      "HTTPClientErrorTests/madeFromClientStatus(code:)"
+    ]
+  },
+  "clientresponsedropped": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/madeFromClientStatus(code:)"
+    ]
+  },
+  "clientpaymentphrase": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "clientlockedphrase": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "clientdependencyphrase": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "serverguardinverted": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorPropertyTests/initializerMatchesServerClass()",
+      "HTTPServerErrorTests/catchNamesConstant()",
+      "HTTPServerErrorTests/caughtAsAnyHTTPError()",
+      "HTTPServerErrorTests/constantEqualsMadeError()",
+      "HTTPServerErrorTests/madeDescription()",
+      "HTTPServerErrorTests/madeFromOtherStatusThrows(code:)",
+      "HTTPServerErrorTests/madeFromServerStatus(code:)",
+      "HTTPServerErrorTests/madeFromUnregisteredCode(expectedCode:)",
+      "HTTPServerErrorTests/sameStatusDifferentBodiesHashEqually()"
+    ]
+  },
+  "serverguardclient": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorPropertyTests/initializerMatchesServerClass()",
+      "HTTPServerErrorTests/catchNamesConstant()",
+      "HTTPServerErrorTests/caughtAsAnyHTTPError()",
+      "HTTPServerErrorTests/constantEqualsMadeError()",
+      "HTTPServerErrorTests/madeDescription()",
+      "HTTPServerErrorTests/madeFromOtherStatusThrows(code:)",
+      "HTTPServerErrorTests/madeFromServerStatus(code:)",
+      "HTTPServerErrorTests/madeFromUnregisteredCode(expectedCode:)",
+      "HTTPServerErrorTests/sameStatusDifferentBodiesHashEqually()"
+    ]
+  },
+  "serverguardnoceiling": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorPropertyTests/initializerMatchesServerClass()",
+      "HTTPServerErrorTests/madeFromOtherStatusThrows(code:)"
+    ]
+  },
+  "serverequalsdata": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/catchNamesConstant()",
+      "HTTPServerErrorTests/constantEqualsMadeError()",
+      "HTTPServerErrorTests/differentStatusesNotEqual()"
+    ]
+  },
+  "serverequalsalways": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/catchSkipsOtherStatus()",
+      "HTTPServerErrorTests/differentStatusesNotEqual()"
+    ]
+  },
+  "serverhashdata": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/constantEqualsMadeError()",
+      "HTTPServerErrorTests/sameStatusDifferentBodiesHashEqually()"
+    ]
+  },
+  "serverpatternalways": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/catchSkipsClientError()",
+      "HTTPServerErrorTests/catchSkipsOtherStatus()",
+      "HTTPServerErrorTests/catchSkipsOtherType()"
+    ]
+  },
+  "servervariantcode": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "serverstoragecode": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "serverloopcode": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "servervariantphrase": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "serverstoragephrase": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "serverloopphrase": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/unnamedConstantCodes(sut:expectedCode:expectedReasonPhrase:)"
+    ]
+  },
+  "servernamedcode": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/catchNamesConstant()",
+      "HTTPServerErrorTests/catchSkipsOtherStatus()",
+      "HTTPServerErrorTests/constantCarriesNothing()",
+      "HTTPServerErrorTests/constantDescription()",
+      "HTTPServerErrorTests/constantEqualsMadeError()",
+      "HTTPServerErrorTests/differentStatusesNotEqual()"
+    ]
+  },
+  "serverstatusfixed": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/catchNamesConstant()",
+      "HTTPServerErrorTests/caughtAsAnyHTTPError()",
+      "HTTPServerErrorTests/constantEqualsMadeError()",
+      "HTTPServerErrorTests/madeDescription()",
+      "HTTPServerErrorTests/madeFromServerStatus(code:)",
+      "HTTPServerErrorTests/madeFromUnregisteredCode(expectedCode:)"
+    ]
+  },
+  "serverrequestdropped": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/madeDescription()",
+      "HTTPServerErrorTests/madeFromServerStatus(code:)"
+    ]
+  },
+  "serverresponsedropped": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/madeFromServerStatus(code:)"
+    ]
+  },
+  "serverdatadropped": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/madeFromServerStatus(code:)"
+    ]
+  },
+  "serverurlwrong": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/madeFromServerStatus(code:)"
+    ]
   }
 }

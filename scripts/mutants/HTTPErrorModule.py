@@ -18,6 +18,7 @@ TESTS = ["HTTPErrorModuleTests"]
 
 E = "HTTPError.swift"
 C = "HTTPClientError.swift"
+S = "HTTPServerError.swift"
 
 MUTANTS = [
     Mutant("reasonphrase", E, '"\\(status.code)"', '"\\(status)"'),
@@ -42,4 +43,36 @@ MUTANTS = [
     Mutant("clientnamedcode", C, "Self(status: .notFound)", "Self(status: .gone)"),
     Mutant("clientdatadropped", C, "self.data = data", "self.data = Data()", mode="stmt"),
     Mutant("clienturlwrong", C, "self.url = url", "self.url = URL(fileURLWithPath: \"/\")", mode="stmt"),
+    Mutant("clienthashdata", C, "hasher.combine(status)", "hasher.combine(data)"),
+    Mutant("clientstatusfixed", C, "status = response.status", "status = .badRequest", mode="stmt"),
+    Mutant("clientrequestdropped", C, "self.request = request", "self.request = nil", mode="stmt"),
+    Mutant("clientresponsedropped", C, "self.response = response", "self.response = nil", mode="stmt"),
+    # Each phrase mutant follows its constant's code mutant, which writes the phrase a second time;
+    # the original's is the later one.
+    Mutant("clientpaymentphrase", C, '"Payment Required"', '"Payment Needed"', nth=1),
+    Mutant("clientlockedphrase", C, '"Locked"', '"Unlocked"', nth=1),
+    Mutant("clientdependencyphrase", C, '"Failed Dependency"', '"Failed Dependencies"', nth=1),
+    Mutant("serverguardinverted", S, "response.status.kind == .serverError", "response.status.kind != .serverError"),
+    Mutant("serverguardclient", S, "response.status.kind == .serverError", "response.status.kind == .clientError"),
+    Mutant("serverguardnoceiling", S, "response.status.kind == .serverError", "response.status.code >= 500"),
+    Mutant("serverequalsdata", S, "lhs.status == rhs.status", "lhs.data == rhs.data"),
+    Mutant("serverequalsalways", S, "lhs.status == rhs.status", "true"),
+    Mutant("serverhashdata", S, "hasher.combine(status)", "hasher.combine(data)"),
+    Mutant("serverpatternalways", S, "(error as? Self) == pattern", "true"),
+    Mutant("servervariantcode", S, 'HTTPResponse.Status(code: 506, reasonPhrase: "Variant Also Negotiates")',
+           'HTTPResponse.Status(code: 505, reasonPhrase: "Variant Also Negotiates")'),
+    Mutant("serverstoragecode", S, 'HTTPResponse.Status(code: 507, reasonPhrase: "Insufficient Storage")',
+           'HTTPResponse.Status(code: 508, reasonPhrase: "Insufficient Storage")'),
+    Mutant("serverloopcode", S, 'HTTPResponse.Status(code: 508, reasonPhrase: "Loop Detected")',
+           'HTTPResponse.Status(code: 509, reasonPhrase: "Loop Detected")'),
+    # As for the client's constants, the original phrase is the later of two.
+    Mutant("servervariantphrase", S, '"Variant Also Negotiates"', '"Variant Negotiates"', nth=1),
+    Mutant("serverstoragephrase", S, '"Insufficient Storage"', '"Storage Full"', nth=1),
+    Mutant("serverloopphrase", S, '"Loop Detected"', '"Loop Found"', nth=1),
+    Mutant("servernamedcode", S, "Self(status: .serviceUnavailable)", "Self(status: .badGateway)"),
+    Mutant("serverstatusfixed", S, "status = response.status", "status = .internalServerError", mode="stmt"),
+    Mutant("serverrequestdropped", S, "self.request = request", "self.request = nil", mode="stmt"),
+    Mutant("serverresponsedropped", S, "self.response = response", "self.response = nil", mode="stmt"),
+    Mutant("serverdatadropped", S, "self.data = data", "self.data = Data()", mode="stmt"),
+    Mutant("serverurlwrong", S, "self.url = url", "self.url = URL(fileURLWithPath: \"/\")", mode="stmt"),
 ]

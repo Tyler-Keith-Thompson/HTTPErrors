@@ -1,0 +1,119 @@
+import Foundation
+import HTTPTypes
+
+// The payload departs from the payload-free rule on purpose: a 5xx's header fields
+// (`Retry-After` on a 503), its body and the request it answers (whose method says whether it may
+// be repeated) are what the caller acts on, and a payload-free error would lose them. Equality
+// compares the status alone, so the constants below match a thrown error whatever it carries.
+/// A response whose status is a server error, 500 through 599 (RFC 9110 §15.6): the server
+/// failed to fulfill a request that may be valid.
+///
+/// A client throws one for every 5xx, carrying the request sent, the response, its body and the
+/// URL it came from, a code HTTPTypes doesn't name included. Match a status with its constant:
+///
+/// ```swift
+/// do {
+///     return try send()
+/// } catch HTTPServerError.serviceUnavailable {
+///     return nil
+/// }
+/// ```
+public struct HTTPServerError: HTTPError {
+    /// The error's status, 500 through 599.
+    public let status: HTTPResponse.Status
+    /// The request that was answered, as it was sent; `nil` for a constant.
+    public let request: HTTPRequest?
+    /// The response that carried the status; `nil` for a constant.
+    public let response: HTTPResponse?
+    /// The response's body; `nil` for a constant.
+    public let data: Data?
+    /// The URL the response came from, after any redirects; `nil` for a constant.
+    ///
+    /// RFC 3986 §5.1.3 makes it the response's base URI, the context for the relative references
+    /// its header fields and body hold.
+    public let url: URL?
+
+    /// The error for `response` to `request`, with its body and the URL it came from, as a
+    /// request answered with a 5xx throws it.
+    ///
+    /// A client makes these from the responses it receives. Make one yourself to throw from a test
+    /// double, so the caller sees what a real answer carries:
+    ///
+    /// ```swift
+    /// let error = try HTTPServerError(
+    ///     request: HTTPRequest(method: .get, url: url),
+    ///     response: HTTPResponse(status: .serviceUnavailable),
+    ///     data: Data(),
+    ///     url: url
+    /// )
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - request: The request that was answered, as it was sent.
+    ///   - response: The response, whose status is 500 through 599.
+    ///   - data: The response's body.
+    ///   - url: The URL the response came from: the one a redirect ended at, or the request's
+    ///     URL when it wasn't redirected (RFC 3986 §5.1.3).
+    /// - Throws: ``NotServerErrorStatus`` when `response`'s status is not 500 through 599.
+    public init(request: HTTPRequest, response: HTTPResponse, data: Data, url: URL) throws(NotServerErrorStatus) {
+        guard response.status.kind == .serverError else { throw NotServerErrorStatus() }
+        status = response.status
+        self.request = request
+        self.response = response
+        self.data = data
+        self.url = url
+    }
+
+    /// The constant for `status`, carrying nothing.
+    private init(status: HTTPResponse.Status) {
+        self.status = status
+        request = nil
+        response = nil
+        data = nil
+        url = nil
+    }
+
+    /// Whether the two have the same status, whatever they carry.
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.status == rhs.status
+    }
+
+    /// Hashes the status alone, as equality compares it.
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(status)
+    }
+
+    /// Whether `error` is an ``HTTPServerError`` with `pattern`'s status, so a `catch` or `case`
+    /// can name a constant: `catch HTTPServerError.serviceUnavailable`.
+    public static func ~= (pattern: Self, error: any Error) -> Bool {
+        (error as? Self) == pattern
+    }
+}
+
+// One constant per 5xx code in the IANA HTTP Status Code Registry, named after its reason
+// phrase. 510 is left out because the registry marks it obsoleted; an unregistered code gets no
+// constant, though an error built from one still matches by status.
+extension HTTPServerError {
+    /// 500 Internal Server Error (RFC 9110 §15.6.1).
+    public static let internalServerError = Self(status: .internalServerError)
+    /// 501 Not Implemented (RFC 9110 §15.6.2).
+    public static let notImplemented = Self(status: .notImplemented)
+    /// 502 Bad Gateway (RFC 9110 §15.6.3).
+    public static let badGateway = Self(status: .badGateway)
+    /// 503 Service Unavailable: the server is overloaded or down for maintenance, for now
+    /// (RFC 9110 §15.6.4). Its response's `Retry-After` header field says how long to wait before
+    /// sending again.
+    public static let serviceUnavailable = Self(status: .serviceUnavailable)
+    /// 504 Gateway Timeout (RFC 9110 §15.6.5).
+    public static let gatewayTimeout = Self(status: .gatewayTimeout)
+    /// 505 HTTP Version Not Supported (RFC 9110 §15.6.6).
+    public static let httpVersionNotSupported = Self(status: .httpVersionNotSupported)
+    /// 506 Variant Also Negotiates (RFC 2295 §8.1).
+    public static let variantAlsoNegotiates = Self(status: HTTPResponse.Status(code: 506, reasonPhrase: "Variant Also Negotiates"))
+    /// 507 Insufficient Storage (RFC 4918 §11.5).
+    public static let insufficientStorage = Self(status: HTTPResponse.Status(code: 507, reasonPhrase: "Insufficient Storage"))
+    /// 508 Loop Detected (RFC 5842 §7.2).
+    public static let loopDetected = Self(status: HTTPResponse.Status(code: 508, reasonPhrase: "Loop Detected"))
+    /// 511 Network Authentication Required (RFC 6585 §6).
+    public static let networkAuthenticationRequired = Self(status: .networkAuthenticationRequired)
+}

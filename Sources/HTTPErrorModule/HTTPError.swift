@@ -6,13 +6,13 @@ import Foundation
 // A protocol over the two classes, rather than one error type for both, so a `catch` can take
 // either class alone (`catch let error as HTTPClientError`), and `any HTTPError` takes both.
 /// An error status a server answered with: an ``HTTPClientError`` (4xx) or an
-/// `HTTPServerError` (5xx).
+/// ``HTTPServerError`` (5xx).
 ///
 /// Catch `any HTTPError` to handle every error status in one place:
 ///
 /// ```swift
 /// do {
-///     return try await client.get(url).execute()
+///     return try send()
 /// } catch let error as any HTTPError {
 ///     print(error.status, error.data ?? Data())
 /// }
