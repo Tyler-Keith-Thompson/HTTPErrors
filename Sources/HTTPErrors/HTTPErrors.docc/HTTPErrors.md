@@ -16,26 +16,44 @@ imported on its own.
 import Foundation
 import HTTPErrors
 
-struct RateLimited: HTTPError {
-    var status: HTTPResponse.Status { .tooManyRequests }
-    var request: HTTPRequest? { nil }
-    var response: HTTPResponse? { nil }
-    var data: Data? { nil }
-    var url: URL? { nil }
+func fetchUser(at url: URL, answeredWith status: HTTPResponse.Status) throws -> Data {
+    // What a client throws when the server answers with a 4xx.
+    throw try HTTPClientError(
+        request: HTTPRequest(method: .get, url: url),
+        response: HTTPResponse(status: status),
+        data: Data(),
+        url: url
+    )
 }
 
-func send() throws {
-    throw RateLimited()
-}
-
-do {
-    try send()
-} catch let error as any HTTPError {
-    print(error)  // RateLimited(429)
+func user(at url: URL, answeredWith status: HTTPResponse.Status) throws -> Data? {
+    do {
+        return try fetchUser(at: url, answeredWith: status)
+    } catch HTTPClientError.notFound {
+        return nil
+    } catch let error as any HTTPError {
+        print(error)  // HTTPClientError(403, GET) for a 403
+        throw error
+    }
 }
 ```
 
 ## Topics
+
+### Essentials
+
+- <doc:ThrowingAndMatchingErrors>
+
+### Error statuses
+
+- ``/HTTPErrorModule/HTTPError``
+- ``/HTTPErrorModule/HTTPClientError``
+- ``/HTTPErrorModule/HTTPServerError``
+
+### Statuses outside a class
+
+- ``/HTTPErrorModule/NotClientErrorStatus``
+- ``/HTTPErrorModule/NotServerErrorStatus``
 
 ### Modules
 
