@@ -64,13 +64,26 @@ and servers share.
 - D3. The code is copied from RESTService's `Sources/RESTService/Errors/` with its tests; once this
   package ships, RESTService depends on it, deletes its copies and re-exports the module. Work on
   that switch inside RESTService is filed there, not here.
+- D4. The named constants follow the IANA HTTP Status Code Registry (RFC 9110 §16.2.1): one per
+  registered 4xx and 5xx code, named after its registered reason phrase (`.paymentRequired`,
+  `.locked`, `.insufficientStorage`, …), leaving out codes the registry marks unused (418) or
+  obsoleted (510). Unregistered codes (599, 420) get no constant; an error built from one still
+  works and matches by status. Rejected: only RESTService's current set (misses registered codes
+  such as 402, 423, 507) and adding unregistered but common codes (not in the spec, and a name
+  once public can't be taken back).
+- D5. `NotClientErrorStatus` and `NotServerErrorStatus` stay payload-free, as the template's error
+  rule says: the caller already holds the response it passed in, so the status adds nothing.
+  Rejected: carrying the offending status.
+- D6. The package stays on 0.0.x patch releases until RESTService has shipped on it, then declares
+  1.0.0. Semantic Versioning keeps 0.y.z for an API that may still change, and RESTService's switch
+  is what shows this API is stable. Rejected: declaring 1.0.0 before RESTService depends on it.
+- D7. Errors are built only from a full response, through each type's throwing initializer. A
+  caller reads a status's class with HTTPTypes' own `HTTPResponse.Status.kind`; no helper on
+  `Status` builds an error. Per RFC 9110 §15, a client treats an unrecognized code as the x00 of
+  its class, so any code from 400 through 499 builds an `HTTPClientError` and any from 500
+  through 599 an `HTTPServerError`, registered or not. Rejected: `Status` helpers that build the
+  matching error type (a second spelling of the initializers, and the statuses alone lack the
+  request and response an error carries).
 
 ## Open questions
-- Should the named status constants cover every 4xx and 5xx code HTTPTypes names, only the ones
-  RESTService already has, or also unregistered but common codes (such as 429's neighbours or 599)?
-- Should `NotClientErrorStatus` and `NotServerErrorStatus` carry the offending status, or stay
-  payload-free as the template's error rule says?
-- Should the package declare 1.0.0 (a stable API) before RESTService switches to it, or stay on 0.0.x
-  patch releases until RESTService has shipped on it?
-- Should an `HTTPError` offer a status-class check on any status (for example `HTTPResponse.Status`
-  helpers that build the matching error type), or only initializers from a full response?
+None.
