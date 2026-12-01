@@ -8,8 +8,9 @@ import HTTPTypes
 /// A response whose status is a server error, 500 through 599 (RFC 9110 §15.6): the server
 /// failed to fulfill a request that may be valid.
 ///
-/// A client throws one for every 5xx, carrying the request sent, the response, its body and the
-/// URL it came from, a code HTTPTypes doesn't name included. Match a status with its constant:
+/// An HTTP client throws one for any 5xx answer, including a code HTTPTypes doesn't name. It
+/// carries the request, the response, the body and the URL the response came from. Match a
+/// status with its constant:
 ///
 /// ```swift
 /// do {
@@ -33,10 +34,9 @@ public struct HTTPServerError: HTTPError {
     /// its header fields and body hold.
     public let url: URL?
 
-    /// The error for `response` to `request`, with its body and the URL it came from, as a
-    /// request answered with a 5xx throws it.
+    /// Makes the error for a 5xx `response` to `request`, with its body and the URL it came from.
     ///
-    /// A client makes these from the responses it receives. Make one yourself to throw from a test
+    /// An HTTP client makes one for each 5xx it receives. A test can make one to throw from a test
     /// double, so the caller sees what a real answer carries:
     ///
     /// ```swift

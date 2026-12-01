@@ -9,8 +9,9 @@ import HTTPTypes
 /// A response whose status is a client error, 400 through 499 (RFC 9110 §15.5): the request
 /// can't be fulfilled as sent.
 ///
-/// A client throws one for every 4xx, carrying the request sent, the response, its body and the
-/// URL it came from, a code HTTPTypes doesn't name included. Match a status with its constant:
+/// An HTTP client throws one for any 4xx answer, including a code HTTPTypes doesn't name. It
+/// carries the request, the response, the body and the URL the response came from. Match a
+/// status with its constant:
 ///
 /// ```swift
 /// do {
@@ -34,10 +35,9 @@ public struct HTTPClientError: HTTPError {
     /// its header fields and body hold.
     public let url: URL?
 
-    /// The error for `response` to `request`, with its body and the URL it came from, as a
-    /// request answered with a 4xx throws it.
+    /// Makes the error for a 4xx `response` to `request`, with its body and the URL it came from.
     ///
-    /// A client makes these from the responses it receives. Make one yourself to throw from a test
+    /// An HTTP client makes one for each 4xx it receives. A test can make one to throw from a test
     /// double, so the caller sees what a real answer carries:
     ///
     /// ```swift

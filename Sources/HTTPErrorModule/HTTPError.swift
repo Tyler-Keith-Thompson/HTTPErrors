@@ -20,8 +20,8 @@ import Foundation
 public protocol HTTPError: Error, Hashable, Sendable, CustomStringConvertible {
     /// The error's status, which equality compares.
     var status: HTTPResponse.Status { get }
-    /// The request that was answered, as it was sent; `nil` for a
-    /// constant such as ``HTTPClientError/notFound``, which names a status to match.
+    /// The request that was answered, as it was sent; `nil` for a constant such as
+    /// ``HTTPClientError/notFound``, which names a status to match.
     var request: HTTPRequest? { get }
     /// The response that carried the status, with its header fields; `nil` for a constant.
     var response: HTTPResponse? { get }
