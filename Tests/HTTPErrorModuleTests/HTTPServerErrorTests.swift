@@ -91,14 +91,18 @@ struct HTTPServerErrorTests {
     @Test("A constant carries its status and nothing else")
     func constantCarriesNothing() {
         let expectedStatus: HTTPResponse.Status = .serviceUnavailable
+        let expectedRequest: HTTPRequest? = nil
+        let expectedResponse: HTTPResponse? = nil
+        let expectedData: Data? = nil
+        let expectedURL: URL? = nil
 
         let actual: HTTPServerError = .serviceUnavailable
 
         #expect(actual.status == expectedStatus)
-        #expect(actual.request == nil)
-        #expect(actual.response == nil)
-        #expect(actual.data == nil)
-        #expect(actual.url == nil)
+        #expect(actual.request == expectedRequest)
+        #expect(actual.response == expectedResponse)
+        #expect(actual.data == expectedData)
+        #expect(actual.url == expectedURL)
     }
 
     @Test("The constants HTTPTypes doesn't name carry their registered code and reason phrase", arguments: [
@@ -197,29 +201,6 @@ struct HTTPServerErrorTests {
         } catch {
             actual = "other"
         }
-
-        #expect(actual == expected)
-    }
-
-    @Test("A thrown HTTPClientError and a thrown HTTPServerError are both caught as any HTTPError, keeping their status")
-    func caughtAsAnyHTTPError() throws {
-        let url = try #require(URL(string: "https://example.com/users/1"))
-        let request = HTTPRequest(method: .get, url: url)
-        let data = Data("failed".utf8)
-        let expected: [HTTPResponse.Status] = [.notFound, .serviceUnavailable]
-        let clientError = try HTTPClientError(request: request, response: HTTPResponse(status: .notFound), data: data, url: url)
-        let serverError = try HTTPServerError(request: request, response: HTTPResponse(status: .serviceUnavailable), data: data, url: url)
-        func caughtStatus(of thrown: any Error) -> HTTPResponse.Status? {
-            do {
-                throw thrown
-            } catch let error as any HTTPError {
-                return error.status
-            } catch {
-                return nil
-            }
-        }
-
-        let actual = [caughtStatus(of: clientError), caughtStatus(of: serverError)]
 
         #expect(actual == expected)
     }

@@ -136,8 +136,7 @@
       "HTTPClientErrorTests/constantEqualsMadeError()",
       "HTTPClientErrorTests/madeDescription()",
       "HTTPClientErrorTests/madeFromClientStatus(code:)",
-      "HTTPClientErrorTests/madeFromUnregisteredCode()",
-      "HTTPServerErrorTests/caughtAsAnyHTTPError()"
+      "HTTPClientErrorTests/madeFromUnregisteredCode()"
     ]
   },
   "clientrequestdropped": {
@@ -170,7 +169,6 @@
     "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
       "HTTPServerErrorPropertyTests/initializerMatchesServerClass()",
       "HTTPServerErrorTests/catchNamesConstant()",
-      "HTTPServerErrorTests/caughtAsAnyHTTPError()",
       "HTTPServerErrorTests/constantEqualsMadeError()",
       "HTTPServerErrorTests/madeDescription()",
       "HTTPServerErrorTests/madeFromOtherStatusThrows(code:)",
@@ -183,7 +181,6 @@
     "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
       "HTTPServerErrorPropertyTests/initializerMatchesServerClass()",
       "HTTPServerErrorTests/catchNamesConstant()",
-      "HTTPServerErrorTests/caughtAsAnyHTTPError()",
       "HTTPServerErrorTests/constantEqualsMadeError()",
       "HTTPServerErrorTests/madeDescription()",
       "HTTPServerErrorTests/madeFromOtherStatusThrows(code:)",
@@ -267,7 +264,6 @@
   "serverstatusfixed": {
     "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
       "HTTPServerErrorTests/catchNamesConstant()",
-      "HTTPServerErrorTests/caughtAsAnyHTTPError()",
       "HTTPServerErrorTests/constantEqualsMadeError()",
       "HTTPServerErrorTests/madeDescription()",
       "HTTPServerErrorTests/madeFromServerStatus(code:)",

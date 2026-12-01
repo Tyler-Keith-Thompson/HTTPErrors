@@ -79,14 +79,18 @@ struct HTTPClientErrorTests {
     @Test("A constant carries its status and nothing else")
     func constantCarriesNothing() {
         let expectedStatus: HTTPResponse.Status = .tooManyRequests
+        let expectedRequest: HTTPRequest? = nil
+        let expectedResponse: HTTPResponse? = nil
+        let expectedData: Data? = nil
+        let expectedURL: URL? = nil
 
         let actual: HTTPClientError = .tooManyRequests
 
         #expect(actual.status == expectedStatus)
-        #expect(actual.request == nil)
-        #expect(actual.response == nil)
-        #expect(actual.data == nil)
-        #expect(actual.url == nil)
+        #expect(actual.request == expectedRequest)
+        #expect(actual.response == expectedResponse)
+        #expect(actual.data == expectedData)
+        #expect(actual.url == expectedURL)
     }
 
     @Test("The constants HTTPTypes doesn't name carry their registered code and reason phrase", arguments: [

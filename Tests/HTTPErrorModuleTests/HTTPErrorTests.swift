@@ -34,6 +34,29 @@ struct HTTPErrorTests {
         #expect(actual == expected)
     }
 
+    @Test("A thrown HTTPClientError and a thrown HTTPServerError are both caught as any HTTPError, keeping their status")
+    func caughtBothClassesAsAnyHTTPError() throws {
+        let url = try #require(URL(string: "https://example.com/users/1"))
+        let request = HTTPRequest(method: .get, url: url)
+        let data = Data("failed".utf8)
+        let expected: [HTTPResponse.Status] = [.notFound, .serviceUnavailable]
+        let clientError = try HTTPClientError(request: request, response: HTTPResponse(status: .notFound), data: data, url: url)
+        let serverError = try HTTPServerError(request: request, response: HTTPResponse(status: .serviceUnavailable), data: data, url: url)
+        func caughtStatus(of thrown: any Error) -> HTTPResponse.Status? {
+            do {
+                throw thrown
+            } catch let error as any HTTPError {
+                return error.status
+            } catch {
+                return nil
+            }
+        }
+
+        let actual = [caughtStatus(of: clientError), caughtStatus(of: serverError)]
+
+        #expect(actual == expected)
+    }
+
     @Test("A value with a request describes itself as its type, status code and method")
     func descriptionWithRequest() {
         struct Throttled: HTTPError {
