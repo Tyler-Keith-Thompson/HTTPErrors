@@ -118,7 +118,7 @@ have.
    - a property test against a naive reference (`swift-property-based`).
    - planted bugs in `scripts/mutants/<Module>.py` for the new code, then `just mutate <Module>`:
      every mutant caught, or a note in the spec on why a survivor is equivalent. A new module
-     gets a spec of its own, copied from `Greetings.py`. Each mutant is a Bazel test that runs
+     gets a spec of its own, copied from `HTTPErrorModule.py`. Each mutant is a Bazel test that runs
      the spec's `TESTS`, simulator targets included, so a mutant in code under
      `#if canImport(UIKit)` is caught there. Commit `scripts/mutants/<Module>.pins.json`, the
      tests that caught each mutant: a later run reruns a mutant only when what its tests are

@@ -28,7 +28,7 @@ Then add a product to your target, either the umbrella or individual modules:
 .target(name: "MyApp", dependencies: [
     .product(name: "HTTPErrors", package: "HTTPErrors"),
     // or, for example:
-    // .product(name: "Greetings", package: "HTTPErrors"),
+    // .product(name: "HTTPErrorModule", package: "HTTPErrors"),
 ]),
 ```
 
@@ -36,18 +36,36 @@ Then add a product to your target, either the umbrella or individual modules:
 
 Every example here is a test in `Tests/HTTPErrorsTests`, so it cannot drift from the code.
 
+Any error that conforms to `HTTPError` can be caught as `any HTTPError`:
+
 ```swift
+import Foundation
 import HTTPErrors
 
-let greeting = try Greeting(name: "Ada").formal().punctuated(with: "!")
-print(greeting.text)  // Good day, Ada!
+struct RateLimited: HTTPError {
+    var status: HTTPResponse.Status { .tooManyRequests }
+    var request: HTTPRequest? { nil }
+    var response: HTTPResponse? { nil }
+    var data: Data? { nil }
+    var url: URL? { nil }
+}
+
+func send() throws {
+    throw RateLimited()
+}
+
+do {
+    try send()
+} catch let error as any HTTPError {
+    print(error)  // RateLimited(429)
+}
 ```
 
 ## Modules
 
 | Module | Holds |
 |---|---|
-| `Greetings` | `Greeting`: a greeting composed from a name and modifiers |
+| `HTTPErrorModule` | The `HTTPError` protocol, and the errors `NotClientErrorStatus` and `NotServerErrorStatus` |
 
 ## Development
 

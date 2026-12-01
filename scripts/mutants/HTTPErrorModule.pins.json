@@ -1,0 +1,54 @@
+{
+  "reasonphrase": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPErrorPropertyTests/descriptionMatchesReference()",
+      "HTTPErrorTests/descriptionAtBoundaries(code:method:expected:)",
+      "HTTPErrorTests/descriptionLeavesOutUserData()",
+      "HTTPErrorTests/descriptionWithCustomMethod()",
+      "HTTPErrorTests/descriptionWithRequest()",
+      "HTTPErrorTests/descriptionWithoutRequest()",
+      "HTTPErrorTests/interpolationUsesDescription()"
+    ]
+  },
+  "methoddropped": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPErrorPropertyTests/descriptionMatchesReference()",
+      "HTTPErrorTests/descriptionAtBoundaries(code:method:expected:)",
+      "HTTPErrorTests/descriptionLeavesOutUserData()",
+      "HTTPErrorTests/descriptionWithCustomMethod()",
+      "HTTPErrorTests/descriptionWithRequest()",
+      "HTTPErrorTests/interpolationUsesDescription()"
+    ]
+  },
+  "methodlowercased": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPErrorPropertyTests/descriptionMatchesReference()",
+      "HTTPErrorTests/descriptionAtBoundaries(code:method:expected:)",
+      "HTTPErrorTests/descriptionLeavesOutUserData()",
+      "HTTPErrorTests/descriptionWithCustomMethod()",
+      "HTTPErrorTests/descriptionWithRequest()",
+      "HTTPErrorTests/interpolationUsesDescription()"
+    ]
+  },
+  "protocolname": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPErrorPropertyTests/descriptionMatchesReference()",
+      "HTTPErrorTests/descriptionAtBoundaries(code:method:expected:)",
+      "HTTPErrorTests/descriptionLeavesOutUserData()",
+      "HTTPErrorTests/descriptionWithCustomMethod()",
+      "HTTPErrorTests/descriptionWithRequest()",
+      "HTTPErrorTests/descriptionWithoutRequest()",
+      "HTTPErrorTests/interpolationUsesDescription()"
+    ]
+  },
+  "noseparatorspace": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPErrorPropertyTests/descriptionMatchesReference()",
+      "HTTPErrorTests/descriptionAtBoundaries(code:method:expected:)",
+      "HTTPErrorTests/descriptionLeavesOutUserData()",
+      "HTTPErrorTests/descriptionWithCustomMethod()",
+      "HTTPErrorTests/descriptionWithRequest()",
+      "HTTPErrorTests/interpolationUsesDescription()"
+    ]
+  }
+}

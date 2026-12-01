@@ -13,14 +13,30 @@ and match the same errors.
 imported on its own.
 
 ```swift
+import Foundation
 import HTTPErrors
 
-let greeting = try Greeting(name: "Ada").formal().punctuated(with: "!")
-print(greeting.text)  // Good day, Ada!
+struct RateLimited: HTTPError {
+    var status: HTTPResponse.Status { .tooManyRequests }
+    var request: HTTPRequest? { nil }
+    var response: HTTPResponse? { nil }
+    var data: Data? { nil }
+    var url: URL? { nil }
+}
+
+func send() throws {
+    throw RateLimited()
+}
+
+do {
+    try send()
+} catch let error as any HTTPError {
+    print(error)  // RateLimited(429)
+}
 ```
 
 ## Topics
 
 ### Modules
 
-- ``/Greetings``
+- ``/HTTPErrorModule``

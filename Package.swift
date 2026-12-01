@@ -13,25 +13,26 @@ let bazelFiles = ["BUILD.bazel"]
 // the type checker.
 let products: [Product] = [
     .library(name: "HTTPErrors", targets: ["HTTPErrors"]),
-    .library(name: "Greetings", targets: ["Greetings"]),
+    .library(name: "HTTPErrorModule", targets: ["HTTPErrorModule"]),
 ]
 
 let dependencies: [Package.Dependency] = [
     .package(url: "https://github.com/x-sheep/swift-property-based", from: "2.0.1"),
-    .package(url: "https://github.com/Tyler-Keith-Thompson/SwiftPRNG", .upToNextMinor(from: "0.0.1")),
+    .package(url: "https://github.com/Tyler-Keith-Thompson/SwiftPRNG", .upToNextMinor(from: "0.0.15")),
+    .package(url: "https://github.com/apple/swift-http-types", from: "1.8.0"),
 ]
 
 let targets: [Target] = [
-    // Example
-    .target(name: "Greetings", exclude: bazelFiles),
+    // Errors
+    .target(name: "HTTPErrorModule", dependencies: [.product(name: "HTTPTypes", package: "swift-http-types")], exclude: bazelFiles),
 
     // Umbrella: `import HTTPErrors` imports every module.
-    .target(name: "HTTPErrors", dependencies: ["Greetings"], exclude: bazelFiles),
+    .target(name: "HTTPErrors", dependencies: ["HTTPErrorModule"], exclude: bazelFiles),
 
     // Shared fixtures (data only) for every test target.
     .target(name: "HTTPErrorsTestSupport", path: "Tests/HTTPErrorsTestSupport", exclude: bazelFiles),
 
-    .testTarget(name: "GreetingsTests", dependencies: ["Greetings", "HTTPErrorsTestSupport", .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: bazelFiles),
+    .testTarget(name: "HTTPErrorModuleTests", dependencies: ["HTTPErrorModule", "HTTPErrorsTestSupport", .product(name: "HTTPTypes", package: "swift-http-types"), .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: bazelFiles),
     .testTarget(name: "HTTPErrorsTests", dependencies: ["HTTPErrors"], exclude: bazelFiles),
 ]
 
