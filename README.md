@@ -69,7 +69,8 @@ func user(at url: URL, answeredWith status: HTTPResponse.Status) throws -> Data?
 
 | Module | Holds |
 |---|---|
-| `HTTPErrorModule` | The `HTTPError` protocol, `HTTPClientError` for 4xx statuses and `HTTPServerError` for 5xx statuses, and the errors `NotClientErrorStatus` and `NotServerErrorStatus` |
+| `HTTPErrorModule` | The `HTTPError` protocol, `HTTPClientError` for 4xx statuses and `HTTPServerError` for 5xx statuses, each with the `Details` its status's response carries, and the errors `NotClientErrorStatus` and `NotServerErrorStatus` |
+| `HTTPFieldValues` | The `HTTPFieldValue` protocol for reading and writing a header field as a type, and the fields error responses carry: `RetryAfter`, `WWWAuthenticate`, `ProxyAuthenticate`, `Allow`, `ContentRange` and `Upgrade` |
 
 ## Development
 

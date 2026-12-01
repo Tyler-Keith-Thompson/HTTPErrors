@@ -13,6 +13,7 @@ let bazelFiles = ["BUILD.bazel"]
 // the type checker.
 let products: [Product] = [
     .library(name: "HTTPErrors", targets: ["HTTPErrors"]),
+    .library(name: "HTTPFieldValues", targets: ["HTTPFieldValues"]),
     .library(name: "HTTPErrorModule", targets: ["HTTPErrorModule"]),
 ]
 
@@ -20,20 +21,27 @@ let dependencies: [Package.Dependency] = [
     .package(url: "https://github.com/x-sheep/swift-property-based", from: "2.0.1"),
     .package(url: "https://github.com/Tyler-Keith-Thompson/SwiftPRNG", .upToNextMinor(from: "0.0.15")),
     .package(url: "https://github.com/apple/swift-http-types", from: "1.8.0"),
+    .package(url: "https://github.com/pointfreeco/swift-parsing", .upToNextMinor(from: "0.15.3")),
 ]
 
 let targets: [Target] = [
+    // Header fields
+    .target(name: "HTTPFieldValues", dependencies: [.product(name: "HTTPTypes", package: "swift-http-types"), .product(name: "Parsing", package: "swift-parsing")], exclude: bazelFiles),
     // Errors
-    .target(name: "HTTPErrorModule", dependencies: [.product(name: "HTTPTypes", package: "swift-http-types")], exclude: bazelFiles),
+    .target(name: "HTTPErrorModule", dependencies: ["HTTPFieldValues", .product(name: "HTTPTypes", package: "swift-http-types")], exclude: bazelFiles),
 
     // Umbrella: `import HTTPErrors` imports every module.
-    .target(name: "HTTPErrors", dependencies: ["HTTPErrorModule"], exclude: bazelFiles),
+    .target(name: "HTTPErrors", dependencies: ["HTTPFieldValues", "HTTPErrorModule"], exclude: bazelFiles),
 
     // Shared fixtures (data only) for every test target.
     .target(name: "HTTPErrorsTestSupport", path: "Tests/HTTPErrorsTestSupport", exclude: bazelFiles),
 
-    .testTarget(name: "HTTPErrorModuleTests", dependencies: ["HTTPErrorModule", "HTTPErrorsTestSupport", .product(name: "HTTPTypes", package: "swift-http-types"), .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: bazelFiles),
+    .testTarget(name: "HTTPFieldValuesTests", dependencies: ["HTTPFieldValues", "HTTPErrorsTestSupport", .product(name: "HTTPTypes", package: "swift-http-types"), .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: ["BUILD.bazel", "Performance"]),
+    .testTarget(name: "HTTPErrorModuleTests", dependencies: ["HTTPErrorModule", "HTTPFieldValues", "HTTPErrorsTestSupport", .product(name: "HTTPTypes", package: "swift-http-types"), .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], exclude: bazelFiles),
     .testTarget(name: "HTTPErrorsTests", dependencies: ["HTTPErrors"], exclude: bazelFiles),
+
+    // Speed-reliant tests, split from the target of the same module (PERFORMANCE_TESTS in scripts/modules.py).
+    .testTarget(name: "HTTPFieldValuesPerformanceTests", dependencies: ["HTTPFieldValues", "HTTPErrorsTestSupport", .product(name: "HTTPTypes", package: "swift-http-types"), .product(name: "PropertyBased", package: "swift-property-based"), .product(name: "Generators", package: "swiftprng"), .product(name: "Sampling", package: "swiftprng")], path: "Tests/HTTPFieldValuesTests/Performance"),
 ]
 
 let package = Package(

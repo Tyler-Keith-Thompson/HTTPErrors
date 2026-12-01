@@ -30,12 +30,16 @@ and servers share.
 - N4. Typed errors for statuses below 400 (1xx, 2xx, 3xx). A redirect or success is not an error here.
 - N5. Server-framework integration (Vapor, Hummingbird middleware, response encoding). The errors
   are framework-neutral; an adapter belongs in the server or a package of its own.
-- N6. Typed header-field values (`Retry-After`, `WWW-Authenticate` parsing). RESTService owns header
-  parsing; an error exposes the `HTTPResponse` so a caller can read them.
+- N6. Header-field values beyond what an error's status defines. The typed values RFC 9110 and its
+  companions define for a 4xx's or 5xx's response (`Retry-After`, `WWW-Authenticate`,
+  `Proxy-Authenticate`, `Allow`, `Content-Range`, `Upgrade`) are in scope: their parsers live in the
+  `HTTPFieldValues` module, moved down from RESTService, which re-exports them. Other fields
+  (`Cache-Control`, `Link`, conditional-request fields, rate-limit fields) stay in RESTService.
 - N7. Logging or reporting errors. The package defines values; callers decide what to log.
 
 ## Rules a request must fit
-- Dependencies are Foundation and swift-http-types (HTTPTypes) alone in the library; tests may add
+- Dependencies are Foundation, swift-http-types (HTTPTypes) and swift-parsing (imported `internal`,
+  for the header-field parsers) alone in the library; tests may add
   swift-property-based and SwiftPRNG. A request that adds a runtime dependency is out of shape.
 - `description` (and anything else a log or `"\(error)"` might print) never includes the request's
   path, query or header fields, or the response body: those may hold user data.

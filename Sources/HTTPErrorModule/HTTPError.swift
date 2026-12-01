@@ -2,6 +2,9 @@ import Foundation
 // Re-exported because every requirement below names an HTTPTypes type, so no caller can use
 // the protocol without it.
 @_exported import HTTPTypes
+// Re-exported because `HTTPClientError.Details` and `HTTPServerError.Details` carry its field
+// types, which a caller switching over them names.
+@_exported import HTTPFieldValues
 
 // A protocol over the two classes, rather than one error type for both, so a `catch` can take
 // either class alone (`catch let error as HTTPClientError`), and `any HTTPError` takes both.

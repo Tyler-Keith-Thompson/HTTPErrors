@@ -313,5 +313,99 @@
     "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
       "HTTPServerErrorTests/madeFromServerStatus(code:)"
     ]
+  },
+  "detailstoomanyepoch": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorDetailsTests/tooManyRequestsReadsReceivedAt()"
+    ]
+  },
+  "detailstoomanyother": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorDetailsTests/absentFieldGivesNil(status:expected:)",
+      "HTTPClientErrorDetailsTests/constantGivesNil(sut:expected:)",
+      "HTTPClientErrorDetailsTests/equalityIgnoresDetails()",
+      "HTTPClientErrorDetailsTests/malformedFieldGivesNil(status:name:fieldValue:expected:)",
+      "HTTPClientErrorDetailsTests/tooManyRequests(fieldValue:expectedRetryAfter:)",
+      "HTTPClientErrorDetailsTests/tooManyRequestsReadsReceivedAt()"
+    ]
+  },
+  "detailsunauthorizednil": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorDetailsTests/unauthorized()"
+    ]
+  },
+  "detailsallownil": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorDetailsTests/methodNotAllowed()"
+    ]
+  },
+  "detailsproxynil": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorDetailsTests/proxyAuthenticationRequired()"
+    ]
+  },
+  "detailscontentrangenil": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorDetailsTests/rangeNotSatisfiable()"
+    ]
+  },
+  "detailsupgradenil": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorDetailsTests/upgradeRequired()"
+    ]
+  },
+  "detailstoolargenil": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorDetailsTests/contentTooLarge()"
+    ]
+  },
+  "detailstoomanynil": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorDetailsTests/equalityIgnoresDetails()",
+      "HTTPClientErrorDetailsTests/tooManyRequests(fieldValue:expectedRetryAfter:)",
+      "HTTPClientErrorDetailsTests/tooManyRequestsReadsReceivedAt()"
+    ]
+  },
+  "detailsclientnoresponse": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorDetailsTests/contentTooLarge()",
+      "HTTPClientErrorDetailsTests/equalityIgnoresDetails()",
+      "HTTPClientErrorDetailsTests/methodNotAllowed()",
+      "HTTPClientErrorDetailsTests/proxyAuthenticationRequired()",
+      "HTTPClientErrorDetailsTests/rangeNotSatisfiable()",
+      "HTTPClientErrorDetailsTests/tooManyRequests(fieldValue:expectedRetryAfter:)",
+      "HTTPClientErrorDetailsTests/tooManyRequestsReadsReceivedAt()",
+      "HTTPClientErrorDetailsTests/unauthorized()",
+      "HTTPClientErrorDetailsTests/upgradeRequired()"
+    ]
+  },
+  "detailsunavailableepoch": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorDetailsTests/serviceUnavailableReadsReceivedAt()"
+    ]
+  },
+  "detailsunavailableother": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorDetailsTests/absentGivesNil()",
+      "HTTPServerErrorDetailsTests/constantGivesNil()",
+      "HTTPServerErrorDetailsTests/equalityIgnoresDetails()",
+      "HTTPServerErrorDetailsTests/malformedGivesNil(fieldValue:)",
+      "HTTPServerErrorDetailsTests/serviceUnavailable(fieldValue:expectedRetryAfter:)",
+      "HTTPServerErrorDetailsTests/serviceUnavailableReadsReceivedAt()"
+    ]
+  },
+  "detailsunavailablenil": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorDetailsTests/equalityIgnoresDetails()",
+      "HTTPServerErrorDetailsTests/serviceUnavailable(fieldValue:expectedRetryAfter:)",
+      "HTTPServerErrorDetailsTests/serviceUnavailableReadsReceivedAt()"
+    ]
+  },
+  "detailsservernoresponse": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorDetailsTests/equalityIgnoresDetails()",
+      "HTTPServerErrorDetailsTests/serviceUnavailable(fieldValue:expectedRetryAfter:)",
+      "HTTPServerErrorDetailsTests/serviceUnavailableReadsReceivedAt()"
+    ]
   }
 }

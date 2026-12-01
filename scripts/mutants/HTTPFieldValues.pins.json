@@ -1,0 +1,148 @@
+{
+  "allowuppercased": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AllowPropertyTests/matchesReference()",
+      "AllowPropertyTests/roundTrip()",
+      "AllowTests/caseKept()",
+      "AllowTests/extensionMethod(fieldValue:)"
+    ]
+  },
+  "allownospace": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AllowTests/serializes()"
+    ]
+  },
+  "allowfieldname": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AllowTests/fieldName()",
+      "AllowTests/twoLines()"
+    ]
+  },
+  "rangefirstequalslast": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/largestNumbers(fieldValue:expected:)",
+      "ContentRangeTests/oneByte()"
+    ]
+  },
+  "rangelengthequalslast": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangePropertyTests/invalidRangeThrows()",
+      "ContentRangeTests/builtLengthNotPastLast(completeLength:)",
+      "ContentRangeTests/lengthNotPastLast(fieldValue:)"
+    ]
+  },
+  "rangeanylength": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangePropertyTests/invalidRangeThrows()",
+      "ContentRangeTests/builtLengthNotPastLast(completeLength:)",
+      "ContentRangeTests/lengthNotPastLast(fieldValue:)"
+    ]
+  },
+  "rangeanyunit": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/unitNotToken(unit:)"
+    ]
+  },
+  "rangestarzero": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/largestNumbers(fieldValue:expected:)",
+      "ContentRangeTests/serializes(range:expectedFieldValue:)",
+      "ContentRangeTests/unknownLength()"
+    ]
+  },
+  "rangeunknownwritten": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/serializes(range:expectedFieldValue:)"
+    ]
+  },
+  "rangeunsatisfiedslash": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/serializes(range:expectedFieldValue:)"
+    ]
+  },
+  "rangeequalscase": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/unitCase()"
+    ]
+  },
+  "rangehashcase": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/unitCase()"
+    ]
+  },
+  "rangeshiftoverflow": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/numberTooLarge(fieldValue:)"
+    ]
+  },
+  "rangesumoverflow": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/numberTooLarge(fieldValue:)"
+    ]
+  },
+  "rangenonine": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/largestNumbers(fieldValue:expected:)",
+      "ContentRangeTests/leadingZeros()"
+    ]
+  },
+  "rangefieldname": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ContentRangeTests/fieldName()",
+      "ContentRangeTests/twoLines()"
+    ]
+  },
+  "upgradenospace": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "UpgradeTests/serializes()"
+    ]
+  },
+  "upgradefieldname": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "UpgradeTests/fieldName()",
+      "UpgradeTests/twoLines()"
+    ]
+  },
+  "productversiondropped": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "UpgradePropertyTests/roundTrip()",
+      "UpgradeTests/serializes()"
+    ]
+  },
+  "productanyversion": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "UpgradeTests/notToken(name:version:)"
+    ]
+  },
+  "productnoversion": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "UpgradeTests/equality()",
+      "UpgradeTests/serializes()",
+      "UpgradeTests/twoLines()",
+      "UpgradeTests/whitespaceAndEmptyElements()"
+    ]
+  },
+  "productanyname": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "UpgradeTests/notToken(name:version:)"
+    ]
+  },
+  "productequalscase": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "UpgradeTests/equality()"
+    ]
+  },
+  "producthashcase": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "UpgradeTests/equality()"
+    ]
+  },
+  "productslash": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "UpgradePropertyTests/matchesReference()",
+      "UpgradeTests/rfcExample()",
+      "UpgradeTests/serializes()",
+      "UpgradeTests/whitespaceAndEmptyElements()"
+    ]
+  }
+}

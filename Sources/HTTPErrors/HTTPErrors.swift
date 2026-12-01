@@ -2,4 +2,5 @@
 //
 // Umbrella: `import HTTPErrors` imports every module.
 
+@_exported import HTTPFieldValues
 @_exported import HTTPErrorModule

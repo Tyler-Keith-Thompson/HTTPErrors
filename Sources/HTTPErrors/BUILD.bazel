@@ -9,6 +9,7 @@ swift_library(
     srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),
     module_name = "HTTPErrors",
     deps = [
+        "//Sources/HTTPFieldValues",
         "//Sources/HTTPErrorModule",
     ],
     visibility = ["//visibility:public"],
@@ -20,6 +21,7 @@ docc_archive(
     module = ":HTTPErrors",
     catalog = glob(["*.docc/**"], allow_empty = True),
     deps = [
+        "//Sources/HTTPFieldValues:HTTPFieldValuesDocumentation",
         "//Sources/HTTPErrorModule:HTTPErrorModuleDocumentation",
     ],
     tags = ["manual"],

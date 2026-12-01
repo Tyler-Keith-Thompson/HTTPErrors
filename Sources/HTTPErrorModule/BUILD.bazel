@@ -3,12 +3,13 @@
 load("//tools:docc.bzl", "docc_archive")
 load("//tools:swift_rules.bzl", "swift_library")
 
-# The HTTPError protocol, HTTPClientError for 4xx statuses and HTTPServerError for 5xx statuses, and the errors their initializers throw for a status outside their class.
+# The HTTPError protocol, HTTPClientError for 4xx statuses and HTTPServerError for 5xx statuses, the errors their initializers throw for a status outside their class, and the typed header fields each status's response carries.
 swift_library(
     name = "HTTPErrorModule",
     srcs = glob(["**/*.swift"], exclude = ["*.docc/**"]),
     module_name = "HTTPErrorModule",
     deps = [
+        "//Sources/HTTPFieldValues",
         "@swiftpkg_swift_http_types//:HTTPTypes",
     ],
     visibility = ["//visibility:public"],
@@ -19,6 +20,9 @@ docc_archive(
     name = "HTTPErrorModuleDocumentation",
     module = ":HTTPErrorModule",
     catalog = glob(["*.docc/**"], allow_empty = True),
+    deps = [
+        "//Sources/HTTPFieldValues:HTTPFieldValuesDocumentation",
+    ],
     tags = ["manual"],
     visibility = ["//visibility:public"],
 )

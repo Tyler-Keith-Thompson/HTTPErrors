@@ -55,6 +55,22 @@ func user(at url: URL, answeredWith status: HTTPResponse.Status) throws -> Data?
 - ``/HTTPErrorModule/NotClientErrorStatus``
 - ``/HTTPErrorModule/NotServerErrorStatus``
 
+### What each status carries
+
+- ``/HTTPErrorModule/HTTPClientError/Details``
+- ``/HTTPErrorModule/HTTPServerError/Details``
+
+### Header fields
+
+- ``/HTTPFieldValues/HTTPFieldValue``
+- ``/HTTPFieldValues/RetryAfter``
+- ``/HTTPFieldValues/WWWAuthenticate``
+- ``/HTTPFieldValues/ProxyAuthenticate``
+- ``/HTTPFieldValues/Allow``
+- ``/HTTPFieldValues/ContentRange``
+- ``/HTTPFieldValues/Upgrade``
+
 ### Modules
 
 - ``/HTTPErrorModule``
+- ``/HTTPFieldValues``

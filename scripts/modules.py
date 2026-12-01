@@ -43,6 +43,9 @@ PACKAGES = [
     ("swiftprng", "https://github.com/Tyler-Keith-Thompson/SwiftPRNG", "minor:0.0.15"),
     # Apple's HTTP vocabulary: HTTPRequest, HTTPResponse and HTTPResponse.Status.
     ("swift-http-types", "https://github.com/apple/swift-http-types", "1.8.0"),
+    # Parser combinators for the header field grammars in HTTPFieldValues. 0.x, so patch releases
+    # only.
+    ("swift-parsing", "https://github.com/pointfreeco/swift-parsing", "minor:0.15.3"),
     # Mocks generated from protocols (`@Mockable`). Uncomment when a module first needs one; see
     # MOCKING below.
     # ("mockable", "https://github.com/Kolos65/Mockable", "minor:0.6.4"),
@@ -152,8 +155,10 @@ MOCKING = "mockable/Mockable"
 
 # (name, group, description, dependencies)
 MODULES = [
+    # Header fields
+    ("HTTPFieldValues", "Header fields", "Header field values as types: the HTTPFieldValue protocol, and parsers for Retry-After, WWW-Authenticate, Proxy-Authenticate, Allow, Content-Range and Upgrade.", ["swift-http-types/HTTPTypes", "swift-parsing/Parsing"]),
     # Errors
-    ("HTTPErrorModule", "Errors", "The HTTPError protocol, HTTPClientError for 4xx statuses and HTTPServerError for 5xx statuses, and the errors their initializers throw for a status outside their class.", ["swift-http-types/HTTPTypes"]),
+    ("HTTPErrorModule", "Errors", "The HTTPError protocol, HTTPClientError for 4xx statuses and HTTPServerError for 5xx statuses, the errors their initializers throw for a status outside their class, and the typed header fields each status's response carries.", ["HTTPFieldValues", "swift-http-types/HTTPTypes"]),
 ]
 
 # Modules only iOS builds: SwiftUI views and what they draw with. Bazel builds them for the
@@ -256,7 +261,8 @@ EXECUTABLES = [
 # Test targets. SwiftPM rejects a target with no sources, so list a target only once its directory
 # holds tests. (name, dependencies)
 TEST_TARGETS = [
-    ("HTTPErrorModuleTests", ["HTTPErrorModule", TEST_SUPPORT, "swift-http-types/HTTPTypes", "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
+    ("HTTPFieldValuesTests", ["HTTPFieldValues", TEST_SUPPORT, "swift-http-types/HTTPTypes", "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
+    ("HTTPErrorModuleTests", ["HTTPErrorModule", "HTTPFieldValues", TEST_SUPPORT, "swift-http-types/HTTPTypes", "swift-property-based/PropertyBased", "swiftprng/Generators", "swiftprng/Sampling"]),
     (f"{PROJECT}Tests", [PROJECT]),
 ]
 
@@ -288,6 +294,7 @@ TEST_SIZES = {name: "medium" for name in [
 # out under release. Debug runs both. A `.timeLimit` that only guards a small input against a hang
 # does not make a test speed-reliant.
 PERFORMANCE_TESTS = [
+    "HTTPFieldValuesTests",
 ]
 
 # Performance tests run up to their one-minute limits each, so their targets get "medium" (300 s).

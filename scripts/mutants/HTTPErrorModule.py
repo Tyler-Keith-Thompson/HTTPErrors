@@ -19,6 +19,8 @@ TESTS = ["HTTPErrorModuleTests"]
 E = "HTTPError.swift"
 C = "HTTPClientError.swift"
 S = "HTTPServerError.swift"
+CD = "HTTPClientError.Details.swift"
+SD = "HTTPServerError.Details.swift"
 
 MUTANTS = [
     Mutant("reasonphrase", E, '"\\(status.code)"', '"\\(status)"'),
@@ -78,4 +80,25 @@ MUTANTS = [
     Mutant("serverresponsedropped", S, "self.response = response", "self.response = nil", mode="stmt"),
     Mutant("serverdatadropped", S, "self.data = data", "self.data = Data()", mode="stmt"),
     Mutant("serverurlwrong", S, "self.url = url", "self.url = URL(fileURLWithPath: \"/\")", mode="stmt"),
+    # The epoch and other mutants come before the nil ones: each wraps the case's whole value, so
+    # it must see the original text, and the nil mutants then find the field call inside it.
+    Mutant("detailstoomanyepoch", CD, ".tooManyRequests(field(RetryAfter.self, context: receivedAt))",
+           ".tooManyRequests(field(RetryAfter.self, context: Date(timeIntervalSince1970: 0)))"),
+    Mutant("detailstoomanyother", CD, ".tooManyRequests(field(RetryAfter.self, context: receivedAt))", ".other"),
+    Mutant("detailsunauthorizednil", CD, "field(WWWAuthenticate.self, context: ())", "nil"),
+    Mutant("detailsallownil", CD, "field(Allow.self, context: ())", "nil"),
+    Mutant("detailsproxynil", CD, "field(ProxyAuthenticate.self, context: ())", "nil"),
+    Mutant("detailscontentrangenil", CD, "field(ContentRange.self, context: ())", "nil"),
+    Mutant("detailsupgradenil", CD, "field(Upgrade.self, context: ())", "nil"),
+    # Two cases read Retry-After with receivedAt; the first is 413's, the second 429's.
+    Mutant("detailstoolargenil", CD, "field(RetryAfter.self, context: receivedAt)", "nil", nth=0),
+    Mutant("detailstoomanynil", CD, "field(RetryAfter.self, context: receivedAt)", "nil", nth=1),
+    # A statement mutant: `try?` can't stand to the right of the ternary an expression mutant
+    # writes. The if expression is the function's result.
+    Mutant("detailsclientnoresponse", CD, "try? response?.headerFields.value(type, context: context)", "nil", mode="stmt"),
+    Mutant("detailsunavailableepoch", SD, ".serviceUnavailable(field(RetryAfter.self, context: receivedAt))",
+           ".serviceUnavailable(field(RetryAfter.self, context: Date(timeIntervalSince1970: 0)))"),
+    Mutant("detailsunavailableother", SD, ".serviceUnavailable(field(RetryAfter.self, context: receivedAt))", ".other"),
+    Mutant("detailsunavailablenil", SD, "field(RetryAfter.self, context: receivedAt)", "nil"),
+    Mutant("detailsservernoresponse", SD, "try? response?.headerFields.value(type, context: context)", "nil", mode="stmt"),
 ]

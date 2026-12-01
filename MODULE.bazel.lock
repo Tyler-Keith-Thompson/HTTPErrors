@@ -619,7 +619,7 @@
           "REPO_MAPPING:rules_swift_package_manager+,bazel_skylib bazel_skylib+",
           "REPO_MAPPING:rules_swift_package_manager+,bazel_tools bazel_tools",
           "REPO_MAPPING:rules_swift_package_manager+,cgrindel_bazel_starlib cgrindel_bazel_starlib+",
-          "FILE:@@//swift/Package.resolved 97309927a9c024c2cb61f7eebabc5fda43d0dbf28ae889f20e5df5f01ba38c05"
+          "FILE:@@//swift/Package.resolved ed5ae1047e7859c6db0d9ca01f58eadfee04809cd1fd2ee5c90d57fa74d60c8b"
         ],
         "generatedRepoSpecs": {
           "swift_deps_info": {
@@ -628,7 +628,8 @@
               "direct_dep_pkg_infos": {
                 "@swiftpkg_swift_property_based//:pkg_info.json": "swift-property-based",
                 "@swiftpkg_swiftprng//:pkg_info.json": "swiftprng",
-                "@swiftpkg_swift_http_types//:pkg_info.json": "swift-http-types"
+                "@swiftpkg_swift_http_types//:pkg_info.json": "swift-http-types",
+                "@swiftpkg_swift_parsing//:pkg_info.json": "swift-parsing"
               }
             }
           },
@@ -643,8 +644,12 @@
             "repoRuleId": "@@rules_swift_package_manager+//swiftpkg/bzlmod:swift_deps.bzl%_swift_deps_package_repos",
             "attributes": {
               "repo_names": [
+                "swiftpkg_swift_case_paths",
                 "swiftpkg_swift_http_types",
+                "swiftpkg_swift_issue_reporting",
+                "swiftpkg_swift_parsing",
                 "swiftpkg_swift_property_based",
+                "swiftpkg_swift_syntax",
                 "swiftpkg_swiftprng"
               ]
             }
@@ -711,6 +716,90 @@
               "system_sdk_deps": false,
               "binary_target_deps": false
             }
+          },
+          "swiftpkg_swift_parsing": {
+            "repoRuleId": "@@rules_swift_package_manager+//swiftpkg/internal:swift_package.bzl%swift_package",
+            "attributes": {
+              "bazel_package_name": "swiftpkg_swift_parsing",
+              "commit": "b02f20e48540322de1bd63002c56f7ae81c6a0d2",
+              "remote": "https://github.com/pointfreeco/swift-parsing",
+              "version": "0.15.3",
+              "env": {},
+              "env_inherit": [],
+              "cached_json_directory": "",
+              "make_files_read_only": false,
+              "replace_scm_with_registry": false,
+              "target_deps": {},
+              "module_aliases": {},
+              "dep_module_aliases": "",
+              "bazel_target_mods": "",
+              "package_repos": "@@rules_swift_package_manager++swift_deps+swift_deps_package_repos//:package_repos.json",
+              "system_sdk_deps": false,
+              "binary_target_deps": false
+            }
+          },
+          "swiftpkg_swift_case_paths": {
+            "repoRuleId": "@@rules_swift_package_manager+//swiftpkg/internal:swift_package.bzl%swift_package",
+            "attributes": {
+              "bazel_package_name": "swiftpkg_swift_case_paths",
+              "commit": "cb4cba6a8a46a86db0d37dbe09935ead6b24c91a",
+              "remote": "https://github.com/pointfreeco/swift-case-paths",
+              "version": "1.10.0",
+              "env": {},
+              "env_inherit": [],
+              "cached_json_directory": "",
+              "make_files_read_only": false,
+              "replace_scm_with_registry": false,
+              "target_deps": {},
+              "module_aliases": {},
+              "dep_module_aliases": "",
+              "bazel_target_mods": "",
+              "package_repos": "@@rules_swift_package_manager++swift_deps+swift_deps_package_repos//:package_repos.json",
+              "system_sdk_deps": false,
+              "binary_target_deps": false
+            }
+          },
+          "swiftpkg_swift_issue_reporting": {
+            "repoRuleId": "@@rules_swift_package_manager+//swiftpkg/internal:swift_package.bzl%swift_package",
+            "attributes": {
+              "bazel_package_name": "swiftpkg_swift_issue_reporting",
+              "commit": "b23bb4493c439d3e05152bc167014235ba3d47fc",
+              "remote": "https://github.com/pointfreeco/swift-issue-reporting",
+              "version": "2.1.2",
+              "env": {},
+              "env_inherit": [],
+              "cached_json_directory": "",
+              "make_files_read_only": false,
+              "replace_scm_with_registry": false,
+              "target_deps": {},
+              "module_aliases": {},
+              "dep_module_aliases": "",
+              "bazel_target_mods": "",
+              "package_repos": "@@rules_swift_package_manager++swift_deps+swift_deps_package_repos//:package_repos.json",
+              "system_sdk_deps": false,
+              "binary_target_deps": false
+            }
+          },
+          "swiftpkg_swift_syntax": {
+            "repoRuleId": "@@rules_swift_package_manager+//swiftpkg/internal:swift_package.bzl%swift_package",
+            "attributes": {
+              "bazel_package_name": "swiftpkg_swift_syntax",
+              "commit": "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
+              "remote": "https://github.com/swiftlang/swift-syntax",
+              "version": "604.0.0",
+              "env": {},
+              "env_inherit": [],
+              "cached_json_directory": "",
+              "make_files_read_only": false,
+              "replace_scm_with_registry": false,
+              "target_deps": {},
+              "module_aliases": {},
+              "dep_module_aliases": "",
+              "bazel_target_mods": "",
+              "package_repos": "@@rules_swift_package_manager++swift_deps+swift_deps_package_repos//:package_repos.json",
+              "system_sdk_deps": false,
+              "binary_target_deps": false
+            }
           }
         },
         "moduleExtensionMetadata": {
@@ -718,6 +807,7 @@
             "swiftpkg_swift_property_based",
             "swiftpkg_swiftprng",
             "swiftpkg_swift_http_types",
+            "swiftpkg_swift_parsing",
             "swift_deps_info",
             "swift_package"
           ],
