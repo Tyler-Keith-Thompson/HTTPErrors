@@ -6,28 +6,39 @@ import Testing
 
 @Suite("README examples")
 struct READMEExamplesTests {
-    @Test("Usage")
-    func usage() {
-        struct RateLimited: HTTPError {
-            var status: HTTPResponse.Status { .tooManyRequests }
-            var request: HTTPRequest? { nil }
-            var response: HTTPResponse? { nil }
-            var data: Data? { nil }
-            var url: URL? { nil }
+    @Test("Usage: a 404 is matched by its constant, and another 4xx is rethrown as any HTTPError")
+    func usage() throws {
+        func fetchUser(at url: URL, answeredWith status: HTTPResponse.Status) throws -> Data {
+            // What a client throws when the server answers with a 4xx.
+            throw try HTTPClientError(
+                request: HTTPRequest(method: .get, url: url),
+                response: HTTPResponse(status: status),
+                data: Data(),
+                url: url
+            )
         }
 
-        func send() throws {
-            throw RateLimited()
+        func user(at url: URL, answeredWith status: HTTPResponse.Status) throws -> Data? {
+            do {
+                return try fetchUser(at: url, answeredWith: status)
+            } catch HTTPClientError.notFound {
+                return nil
+            } catch let error as any HTTPError {
+                print(error)  // HTTPClientError(403, GET) for a 403
+                throw error
+            }
         }
 
-        let expected: String = "RateLimited(429)"
-
-        do {
-            try send()
-        } catch let error as any HTTPError {
-            #expect("\(error)" == expected)
-        } catch {
-            Issue.record("caught \(error) as something other than an HTTPError")
+        let url = try #require(URL(string: "https://example.com/users/42"))
+        let expectedMissing: Data? = nil
+        let expectedRethrown: HTTPClientError = .forbidden
+        func forbiddenUser() throws -> Data? {
+            try user(at: url, answeredWith: .forbidden)
         }
+
+        let actual = try user(at: url, answeredWith: .notFound)
+
+        #expect(actual == expectedMissing)
+        #expect(throws: expectedRethrown, performing: forbiddenUser)
     }
 }

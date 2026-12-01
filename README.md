@@ -6,8 +6,8 @@ answer is an `HTTPServerError`, and both conform to the `HTTPError` protocol, so
 match a specific status. Each error carries the status, the request, the response, the body and
 the final URL, and its description leaves out user data. HTTPErrors is built on Apple's
 [swift-http-types](https://github.com/apple/swift-http-types) with no HTTP client attached, so any
-client or server can throw and match the same errors. It started as the error types of
-[RESTService](https://github.com/Tyler-Keith-Thompson/RESTService), which re-exports it.
+client or server can throw and match the same errors.
+[RESTService](https://github.com/Tyler-Keith-Thompson/RESTService) re-exports it.
 
 [Documentation](https://tyler-keith-thompson.github.io/HTTPErrors/documentation/)
 
@@ -36,28 +36,32 @@ Then add a product to your target, either the umbrella or individual modules:
 
 Every example here is a test in `Tests/HTTPErrorsTests`, so it cannot drift from the code.
 
-Any error that conforms to `HTTPError` can be caught as `any HTTPError`:
+An HTTP client throws an `HTTPClientError` for a 4xx answer. A caller matches one status with
+its named constant and handles every other error status as `any HTTPError`:
 
 ```swift
 import Foundation
 import HTTPErrors
 
-struct RateLimited: HTTPError {
-    var status: HTTPResponse.Status { .tooManyRequests }
-    var request: HTTPRequest? { nil }
-    var response: HTTPResponse? { nil }
-    var data: Data? { nil }
-    var url: URL? { nil }
+func fetchUser(at url: URL, answeredWith status: HTTPResponse.Status) throws -> Data {
+    // What a client throws when the server answers with a 4xx.
+    throw try HTTPClientError(
+        request: HTTPRequest(method: .get, url: url),
+        response: HTTPResponse(status: status),
+        data: Data(),
+        url: url
+    )
 }
 
-func send() throws {
-    throw RateLimited()
-}
-
-do {
-    try send()
-} catch let error as any HTTPError {
-    print(error)  // RateLimited(429)
+func user(at url: URL, answeredWith status: HTTPResponse.Status) throws -> Data? {
+    do {
+        return try fetchUser(at: url, answeredWith: status)
+    } catch HTTPClientError.notFound {
+        return nil
+    } catch let error as any HTTPError {
+        print(error)  // HTTPClientError(403, GET) for a 403
+        throw error
+    }
 }
 ```
 
