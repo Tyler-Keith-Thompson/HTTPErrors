@@ -34,6 +34,23 @@ default:
 }
 ```
 
+### Leave out what the client doesn't keep
+
+Only the response is required; the request, body and URL default to `nil`. A client whose
+request carries a credential, in an `Authorization` field or an `?access_token=` query, shouldn't
+keep that request, and a client that streams the body has none to keep. Either one passes the
+response alone:
+
+```swift
+throw try HTTPClientError(response: response)
+```
+
+Keep the header fields the status defines, such as `Retry-After` on a 429 or 503, in that
+response: they're what ``/HTTPErrorModule/HTTPClientError/details(receivedAt:)`` reads, so the
+error gives the same details as one built with everything. The error's
+``/HTTPErrorModule/HTTPError/request``, ``/HTTPErrorModule/HTTPError/data`` and
+``/HTTPErrorModule/HTTPError/url`` are `nil`, and its description leaves out the method.
+
 ### Match a status
 
 Equality compares the status alone, so a named constant matches a thrown error whatever it

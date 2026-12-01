@@ -24,14 +24,16 @@ public protocol HTTPError: Error, Hashable, Sendable, CustomStringConvertible {
     /// The error's status, which equality compares.
     var status: HTTPResponse.Status { get }
     /// The request that was answered, as it was sent; `nil` for a constant such as
-    /// ``HTTPClientError/notFound``, which names a status to match.
+    /// ``HTTPClientError/notFound``, which names a status to match, or when the client didn't keep
+    /// it.
     var request: HTTPRequest? { get }
     /// The response that carried the status, with its header fields; `nil` for a constant.
     var response: HTTPResponse? { get }
-    /// The response's body, such as a problem description; `nil` for a constant.
+    /// The response's body, such as a problem description; `nil` for a constant or when the
+    /// client didn't read it.
     var data: Data? { get }
     /// The URL the response came from: the one a redirect ended at, or the request's URL when it
-    /// wasn't redirected; `nil` for a constant. RFC 3986 §5.1.3 makes it the base URI to resolve
+    /// wasn't redirected; `nil` for a constant or when the client didn't keep it. RFC 3986 §5.1.3 makes it the base URI to resolve
     /// the response's relative references against.
     var url: URL? { get }
 }

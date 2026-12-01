@@ -22,13 +22,15 @@ import HTTPTypes
 public struct HTTPServerError: HTTPError {
     /// The error's status, 500 through 599.
     public let status: HTTPResponse.Status
-    /// The request that was answered, as it was sent; `nil` for a constant.
+    /// The request that was answered, as it was sent; `nil` for a constant or when the client
+    /// didn't keep it.
     public let request: HTTPRequest?
     /// The response that carried the status; `nil` for a constant.
     public let response: HTTPResponse?
-    /// The response's body; `nil` for a constant.
+    /// The response's body; `nil` for a constant or when the client didn't read it.
     public let data: Data?
-    /// The URL the response came from, after any redirects; `nil` for a constant.
+    /// The URL the response came from, after any redirects; `nil` for a constant or when the client
+    /// didn't keep it.
     ///
     /// RFC 3986 §5.1.3 makes it the response's base URI, the context for the relative references
     /// its header fields and body hold.
@@ -48,14 +50,23 @@ public struct HTTPServerError: HTTPError {
     /// )
     /// ```
     ///
+    /// A client that must not keep the request or body, because the request carries a credential
+    /// or the body is streamed, passes the response alone:
+    /// `try HTTPServerError(response: response)`.
+    ///
     /// - Parameters:
-    ///   - request: The request that was answered, as it was sent.
+    ///   - request: The request that was answered, as it was sent, or `nil` to leave it out.
     ///   - response: The response, whose status is 500 through 599.
-    ///   - data: The response's body.
+    ///   - data: The response's body, or `nil` to leave it out.
     ///   - url: The URL the response came from: the one a redirect ended at, or the request's
-    ///     URL when it wasn't redirected (RFC 3986 §5.1.3).
+    ///     URL when it wasn't redirected (RFC 3986 §5.1.3); `nil` to leave it out.
     /// - Throws: ``NotServerErrorStatus`` when `response`'s status is not 500 through 599.
-    public init(request: HTTPRequest, response: HTTPResponse, data: Data, url: URL) throws(NotServerErrorStatus) {
+    public init(
+        request: HTTPRequest? = nil,
+        response: HTTPResponse,
+        data: Data? = nil,
+        url: URL? = nil
+    ) throws(NotServerErrorStatus) {
         guard response.status.kind == .serverError else { throw NotServerErrorStatus() }
         status = response.status
         self.request = request

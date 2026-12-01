@@ -25,6 +25,24 @@ struct HTTPClientErrorDetailsTests {
         #expect(actual == expected)
     }
 
+
+    @Test("An error made from a response alone gives the same details as one made with a request, body and URL", arguments: [
+        HTTPResponse(status: .unauthorized, headerFields: [.wwwAuthenticate: #"Bearer realm="example""#]),
+        HTTPResponse(status: .tooManyRequests, headerFields: [.retryAfter: "120"]),
+        HTTPResponse(status: .notFound),
+    ])
+    func detailsFromResponseAlone(response: HTTPResponse) throws {
+        let url = try #require(URL(string: "https://example.com/users"))
+        let receivedAt = Date(timeIntervalSince1970: 1_795_910_400)
+        let full = try HTTPClientError(request: HTTPRequest(method: .get, url: url), response: response, data: Data("body".utf8), url: url)
+        let expected = full.details(receivedAt: receivedAt)
+        let sut = try HTTPClientError(response: response)
+
+        let actual = sut.details(receivedAt: receivedAt)
+
+        #expect(actual == expected)
+    }
+
     @Test("A 405 gives its Allow methods")
     func methodNotAllowed() throws {
         let url = try #require(URL(string: "https://example.com/users"))

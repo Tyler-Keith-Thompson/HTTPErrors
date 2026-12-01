@@ -38,6 +38,29 @@ struct HTTPServerErrorTests {
         }
     }
 
+
+    @Test("An HTTPServerError made from a response alone carries the response and no request, body or URL", arguments: [500, 503, 599])
+    func madeFromResponseAlone(code: Int) throws {
+        let expectedResponse = HTTPResponse(status: HTTPResponse.Status(code: code), headerFields: [.retryAfter: "1"])
+
+        let actual = try HTTPServerError(response: expectedResponse)
+
+        #expect(actual.status == expectedResponse.status)
+        #expect(actual.response == expectedResponse)
+        #expect(actual.request == nil)
+        #expect(actual.data == nil)
+        #expect(actual.url == nil)
+    }
+
+    @Test("An HTTPServerError made from a response alone outside 500 through 599 throws NotServerErrorStatus", arguments: [100, 200, 399, 400, 404, 499, 600, 999])
+    func madeFromResponseAloneWithOtherStatusThrows(code: Int) throws {
+        let response = HTTPResponse(status: HTTPResponse.Status(code: code))
+
+        #expect(throws: NotServerErrorStatus.self) {
+            try HTTPServerError(response: response)
+        }
+    }
+
     @Test("A code the registry doesn't list, such as 520 or 599, still makes an HTTPServerError", arguments: [520, 599])
     func madeFromUnregisteredCode(expectedCode: Int) throws {
         let url = try #require(URL(string: "https://example.com/users"))

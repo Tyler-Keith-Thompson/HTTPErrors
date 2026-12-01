@@ -407,5 +407,35 @@
       "HTTPServerErrorDetailsTests/serviceUnavailable(fieldValue:expectedRetryAfter:)",
       "HTTPServerErrorDetailsTests/serviceUnavailableReadsReceivedAt()"
     ]
+  },
+  "clientrequestdefault": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/madeFromResponseAlone(code:)"
+    ]
+  },
+  "clientdatadefault": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/madeFromResponseAlone(code:)"
+    ]
+  },
+  "clienturldefault": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorTests/madeFromResponseAlone(code:)"
+    ]
+  },
+  "serverrequestdefault": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/madeFromResponseAlone(code:)"
+    ]
+  },
+  "serverdatadefault": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/madeFromResponseAlone(code:)"
+    ]
+  },
+  "serverurldefault": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorTests/madeFromResponseAlone(code:)"
+    ]
   }
 }

@@ -101,4 +101,16 @@ MUTANTS = [
     Mutant("detailsunavailableother", SD, ".serviceUnavailable(field(RetryAfter.self, context: receivedAt))", ".other"),
     Mutant("detailsunavailablenil", SD, "field(RetryAfter.self, context: receivedAt)", "nil"),
     Mutant("detailsservernoresponse", SD, "try? response?.headerFields.value(type, context: context)", "nil", mode="stmt"),
+    # A nil request, body or URL left out of the initializer stays nil rather than being filled in.
+    # Each follows its field's dropped or wrong mutant, whose else block holds the one original.
+    Mutant("clientrequestdefault", C, "self.request = request",
+           'self.request = request ?? HTTPRequest(method: .get, scheme: "https", authority: "example.com", path: "/")',
+           mode="stmt"),
+    Mutant("clientdatadefault", C, "self.data = data", "self.data = data ?? Data()", mode="stmt"),
+    Mutant("clienturldefault", C, "self.url = url", 'self.url = url ?? URL(fileURLWithPath: "/")', mode="stmt"),
+    Mutant("serverrequestdefault", S, "self.request = request",
+           'self.request = request ?? HTTPRequest(method: .get, scheme: "https", authority: "example.com", path: "/")',
+           mode="stmt"),
+    Mutant("serverdatadefault", S, "self.data = data", "self.data = data ?? Data()", mode="stmt"),
+    Mutant("serverurldefault", S, "self.url = url", 'self.url = url ?? URL(fileURLWithPath: "/")', mode="stmt"),
 ]

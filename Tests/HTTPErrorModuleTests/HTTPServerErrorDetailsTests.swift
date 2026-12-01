@@ -26,6 +26,23 @@ struct HTTPServerErrorDetailsTests {
         #expect(actual == expected)
     }
 
+
+    @Test("An error made from a response alone gives the same details as one made with a request, body and URL", arguments: [
+        HTTPResponse(status: .serviceUnavailable, headerFields: [.retryAfter: "120"]),
+        HTTPResponse(status: .internalServerError),
+    ])
+    func detailsFromResponseAlone(response: HTTPResponse) throws {
+        let url = try #require(URL(string: "https://example.com/users"))
+        let receivedAt = Date(timeIntervalSince1970: 1_795_910_400)
+        let full = try HTTPServerError(request: HTTPRequest(method: .get, url: url), response: response, data: Data("body".utf8), url: url)
+        let expected = full.details(receivedAt: receivedAt)
+        let sut = try HTTPServerError(response: response)
+
+        let actual = sut.details(receivedAt: receivedAt)
+
+        #expect(actual == expected)
+    }
+
     @Test("A 503's RFC 850 Retry-After reads its century from receivedAt")
     func serviceUnavailableReadsReceivedAt() throws {
         // Received in 2026, 75 is 2075; received in 1990, it is 1975.

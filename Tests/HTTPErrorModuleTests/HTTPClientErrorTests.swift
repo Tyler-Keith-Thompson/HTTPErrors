@@ -38,6 +38,29 @@ struct HTTPClientErrorTests {
         }
     }
 
+
+    @Test("An HTTPClientError made from a response alone carries the response and no request, body or URL", arguments: [400, 404, 429, 499])
+    func madeFromResponseAlone(code: Int) throws {
+        let expectedResponse = HTTPResponse(status: HTTPResponse.Status(code: code), headerFields: [.retryAfter: "1"])
+
+        let actual = try HTTPClientError(response: expectedResponse)
+
+        #expect(actual.status == expectedResponse.status)
+        #expect(actual.response == expectedResponse)
+        #expect(actual.request == nil)
+        #expect(actual.data == nil)
+        #expect(actual.url == nil)
+    }
+
+    @Test("An HTTPClientError made from a response alone outside 400 through 499 throws NotClientErrorStatus", arguments: [100, 200, 399, 500, 599, 600, 999])
+    func madeFromResponseAloneWithOtherStatusThrows(code: Int) throws {
+        let response = HTTPResponse(status: HTTPResponse.Status(code: code))
+
+        #expect(throws: NotClientErrorStatus.self) {
+            try HTTPClientError(response: response)
+        }
+    }
+
     @Test("A code the registry doesn't list, such as 420, still makes an HTTPClientError")
     func madeFromUnregisteredCode() throws {
         let expectedCode: Int = 420
