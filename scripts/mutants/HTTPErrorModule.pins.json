@@ -73,6 +73,21 @@
       "HTTPClientErrorTests/madeFromUnregisteredCode()"
     ]
   },
+  "clientguardnofloor": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorPropertyTests/initializerMatchesClientClass()",
+      "HTTPClientErrorTests/madeFromOtherStatusThrows(code:)",
+      "HTTPErrorStatusPropertyTests/otherCodesBuildNeither()"
+    ]
+  },
+  "clientguardnoceiling": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPClientErrorPropertyTests/initializerMatchesClientClass()",
+      "HTTPClientErrorTests/madeFromOtherStatusThrows(code:)",
+      "HTTPErrorStatusPropertyTests/otherCodesBuildNeither()",
+      "HTTPErrorStatusPropertyTests/serverCodesBuildOnlyServerErrors()"
+    ]
+  },
   "clientequalsdata": {
     "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
       "HTTPClientErrorTests/catchNamesConstant()",
@@ -191,6 +206,14 @@
   },
   "serverguardnoceiling": {
     "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorPropertyTests/initializerMatchesServerClass()",
+      "HTTPServerErrorTests/madeFromOtherStatusThrows(code:)"
+    ]
+  },
+  "serverguardnofloor": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPErrorStatusPropertyTests/clientCodesBuildOnlyClientErrors()",
+      "HTTPErrorStatusPropertyTests/otherCodesBuildNeither()",
       "HTTPServerErrorPropertyTests/initializerMatchesServerClass()",
       "HTTPServerErrorTests/madeFromOtherStatusThrows(code:)"
     ]
