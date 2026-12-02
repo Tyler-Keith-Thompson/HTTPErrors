@@ -144,5 +144,22 @@
       "UpgradeTests/serializes()",
       "UpgradeTests/whitespaceAndEmptyElements()"
     ]
+  },
+  "datefloor0000": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "RetryAfterPropertyTests/httpDateRoundTrip()",
+      "RetryAfterTests/fourDigitYears(fieldValue:secondsSince1970:)",
+      "RetryAfterTests/httpDateRange(fieldValue:secondsSince1970:)",
+      "RetryAfterTests/parsesBefore1900(fieldValue:)",
+      "RetryAfterTests/sendsBefore1900(secondsSince1970:)",
+      "RetryAfterTests/serializationBounds(secondsSince1970:expected:)"
+    ]
+  },
+  "retryafterunfloored": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "RetryAfterTests/fourDigitYears(fieldValue:secondsSince1970:)",
+      "RetryAfterTests/httpDateRange(fieldValue:secondsSince1970:)",
+      "RetryAfterTests/parsesBefore1900(fieldValue:)"
+    ]
   }
 }

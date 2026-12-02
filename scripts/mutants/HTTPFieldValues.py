@@ -5,9 +5,11 @@
 # rather than an expression. Every mutant must be caught; one that survives needs a test, or a
 # note here saying why it is equivalent to the original.
 #
-# The mutants cover Allow, ContentRange and Upgrade. The rest of the module (HTTPFieldValue,
-# RetryAfter, the authentication fields, the HTTP-date and list parsers) carries over with its
-# tests unchanged; its mutants are a follow-up.
+# The mutants cover Allow, ContentRange, Upgrade and the HTTP-date's 1900 floor (RFC 5322 §3.3).
+# The rest of the module (HTTPFieldValue, the rest of RetryAfter, the authentication fields, the
+# HTTP-date and list parsers) carries over with its tests unchanged; its mutants are a follow-up.
+# Date(httpDate:receivedAt:) has no caller yet, so a mutant in it could only survive; it gets one
+# with its first caller.
 #
 # Known equivalent mutants (they survive by design): none.
 #
@@ -21,6 +23,8 @@ A = "Allow/Allow.swift"
 R = "ContentRange/ContentRange.swift"
 U = "Upgrade/Upgrade.swift"
 P = "Upgrade/Upgrade.Product.swift"
+D = "Dates/Date+HTTPDate.swift"
+T = "RetryAfter/RetryAfter.swift"
 
 MUTANTS = [
     Mutant("allowuppercased", A, "HTTPRequest.Method($0)", "HTTPRequest.Method($0.uppercased())"),
@@ -49,4 +53,7 @@ MUTANTS = [
     Mutant("productequalscase", P, "lhs.name.asciiLowercased == rhs.name.asciiLowercased", "lhs.name == rhs.name"),
     Mutant("producthashcase", P, "hasher.combine(name.asciiLowercased)", "hasher.combine(name)"),
     Mutant("productslash", P, '"/".utf8', '"|".utf8'),
+    # Restores the year-0000 floor: a date before 1900 is sent as written.
+    Mutant("datefloor0000", D, "GregorianDateTime.earliestGeneratedSecondsSince1970", "GregorianDateTime.earliestSecondsSince1970"),
+    Mutant("retryafterunfloored", T, "RetryAfter.httpDate($0.httpDatePrecision)", "RetryAfter.httpDate($0)"),
 ]

@@ -1,7 +1,7 @@
 // Property tests of RetryAfter: serializing then parsing gives back any value, and the forms it
 // writes and reads agree with a naive reference built from Foundation's Gregorian calendar in GMT.
-// The reference covers 1600 onward, as Foundation's calendar switches to the Julian calendar
-// before October 1582.
+// The reference covers 1900 onward, the years RFC 5322 §3.3 lets a sender write; an HTTP-date
+// before 1900 reads back as 1900-01-01 00:00:00 UTC.
 // propertyCheck draws only each case's seed, with the generator's raw next(); the case's values
 // come from a SwiftPRNG generator with that seed through its platform-stable draws, so a failure's
 // reported input is a seed that reproduces it on every platform and Swift release, with `seeds`
@@ -51,18 +51,21 @@ struct RetryAfterPropertyTests {
         }
     }
 
-    @Test("Any whole-second HTTP-date in the years 0000 through 9999 serializes and parses back to itself", .tags(.randomized))
+    @Test("Any HTTP-date serializes and parses back to the instant it sends: its whole second, 1900-01-01 00:00:00 UTC before 1900, 9999-12-31 23:59:59 UTC after 9999", .tags(.randomized))
     func httpDateRoundTrip() async {
         let receivedAt = Date(timeIntervalSince1970: 1_795_910_400)
         let seeds = Generator<UInt64, Shrink.None<UInt64>>(run: { $0.next() }, shrink: { _ in Shrink.None() })
 
         await propertyCheck(count: 500, input: seeds) { seed in
             var generator = Xoshiro256StarStar(seed: seed)
-            // 0000-01-01 00:00:00 through 9999-12-31 23:59:59 UTC.
-            let seconds = generator.integer(in: -62_167_219_200 ... 253_402_300_799)
-            let expected = RetryAfter.httpDate(Date(timeIntervalSince1970: TimeInterval(seconds)))
+            // About 3000 BCE through 11500 CE, a millisecond at a time: before 0000, through
+            // 0000-1899, 1900-9999 and past 9999.
+            let milliseconds = generator.integer(in: -157_000_000_000_000 ... 300_000_000_000_000)
+            let seconds = Int64((Double(milliseconds) / 1000).rounded(.down))
+            let expected = RetryAfter.httpDate(Date(timeIntervalSince1970: TimeInterval(min(max(seconds, -2_208_988_800), 253_402_300_799))))
+            let sut = RetryAfter.httpDate(Date(timeIntervalSince1970: TimeInterval(milliseconds) / 1000))
 
-            let actual = try? RetryAfter(expected.fieldValue, context: receivedAt)
+            let actual = try? RetryAfter(sut.fieldValue, context: receivedAt)
 
             #expect(actual == expected)
         }
@@ -84,8 +87,8 @@ struct RetryAfterPropertyTests {
 
         await propertyCheck(count: 500, input: seeds) { seed in
             var generator = Xoshiro256StarStar(seed: seed)
-            // 1600-01-01 00:00:00 through 9999-12-31 23:59:59 UTC.
-            let seconds = generator.integer(in: -11_676_096_000 ... 253_402_300_799)
+            // 1900-01-01 00:00:00 through 9999-12-31 23:59:59 UTC.
+            let seconds = generator.integer(in: -2_208_988_800 ... 253_402_300_799)
             let date = Date(timeIntervalSince1970: TimeInterval(seconds))
             let fields = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second, .weekday], from: date)
             let (year, month, day) = (fields.year ?? 0, fields.month ?? 0, fields.day ?? 0)
@@ -123,8 +126,8 @@ struct RetryAfterPropertyTests {
 
         await propertyCheck(count: 500, input: seeds) { seed in
             var generator = Xoshiro256StarStar(seed: seed)
-            // 1600-01-01 00:00:00 through 9999-12-31 23:59:59 UTC.
-            let seconds = generator.integer(in: -11_676_096_000 ... 253_402_300_799)
+            // 1900-01-01 00:00:00 through 9999-12-31 23:59:59 UTC.
+            let seconds = generator.integer(in: -2_208_988_800 ... 253_402_300_799)
             let dayName = generator.integer(in: 0 ... 6)
             let date = Date(timeIntervalSince1970: TimeInterval(seconds))
             let fields = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second, .weekday], from: date)
