@@ -8,8 +8,6 @@
 # The mutants cover Allow, ContentRange, Upgrade and the HTTP-date's 1900 floor (RFC 5322 §3.3).
 # The rest of the module (HTTPFieldValue, the rest of RetryAfter, the authentication fields, the
 # HTTP-date and list parsers) carries over with its tests unchanged; its mutants are a follow-up.
-# Date(httpDate:receivedAt:) has no caller yet, so a mutant in it could only survive; it gets one
-# with its first caller.
 #
 # Known equivalent mutants (they survive by design): none.
 #

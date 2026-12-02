@@ -70,8 +70,8 @@ extension RetryAfter {
                 // past the first byte.
                 OneOf {
                     DeltaSeconds().map(RetryAfter.delaySeconds)
-                    // Floored to 1900 as Date(httpDate:receivedAt:) floors it (RFC 5322 §3.3),
-                    // so the date parsed is the one fieldValue sends.
+                    // Floored to 1900 (RFC 5322 §3.3), so the date parsed is the one fieldValue
+                    // sends.
                     HTTPDate(receivedAt: context).map { RetryAfter.httpDate($0.httpDatePrecision) }
                 }
                 OptionalWhitespace()
