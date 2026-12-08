@@ -176,25 +176,30 @@ private enum ChallengeListElement {
 
     /// Reads the list's elements, empty ones skipped, with OWS around the list.
     static func listParser() -> some Parser<Substring.UTF8View, [ChallengeListElement]> {
-        CommaSeparatedList {
-            OneOf {
-                // An element that starts `token BWS "="` is an auth-param. Should the rest of it
-                // fail to read, reading it as a challenge fails too: its scheme would be followed
-                // by an `=` where the list needs a comma or the end.
-                Parse {
-                    Peek {
-                        Token()
-                        OptionalWhitespace()
-                        "=".utf8
-                    }
-                    AuthenticationParameter.parser()
-                }
-                .map(ChallengeListElement.parameter)
-                Parse { (scheme: String, start: InformationStart) in ChallengeListElement.challenge(scheme: scheme, start: start) } with: {
-                    Token()
-                    InformationStart.parser()
-                }
+        CommaSeparatedList { Element() }
+    }
+}
+
+extension ChallengeListElement {
+    /// Reads one element of a `#challenge` list: an auth-param, or the start of a challenge.
+    fileprivate struct Element: Parser {
+        // An element that starts `token BWS "="` is an auth-param, and any other starts a
+        // challenge. This reads the token and looks past OWS for the `=` to choose, rather than
+        // trying the auth-param first, which would throw and catch a parsing error for every
+        // challenge: on Linux each throw costs microseconds a byte test doesn't. Should the rest
+        // of an auth-param fail to read, this throws at once rather than backtracking to read the
+        // element as a challenge; the field was rejected later anyway, as that scheme would be
+        // followed by an `=` where the list needs a comma or the end.
+        func parse(_ input: inout Substring.UTF8View) throws -> ChallengeListElement {
+            var rest = input
+            _ = try Token().parse(&rest)
+            try OptionalWhitespace().parse(&rest)
+            if rest.first == UInt8(ascii: "=") {
+                return .parameter(try AuthenticationParameter.parser().parse(&input))
             }
+            // challenge = auth-scheme [ 1*SP ( token68 / #auth-param ) ] (RFC 9110 §11.3).
+            let scheme = try Token().parse(&input)
+            return .challenge(scheme: scheme, start: try InformationStart.parser().parse(&input))
         }
     }
 }

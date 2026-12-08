@@ -341,5 +341,343 @@
       "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
       "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()"
     ]
+  },
+  "quotednoopen": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/bearerChallenge()",
+      "WWWAuthenticateTests/caseInsensitive()",
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()",
+      "WWWAuthenticateTests/proxyAuthenticationRequiredCarriesChallenges()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/sameParameterInTwoChallenges()",
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/spaceThenEmptyElement()",
+      "WWWAuthenticateTests/token68Challenge()",
+      "WWWAuthenticateTests/tokenValue()",
+      "WWWAuthenticateTests/twoLines()",
+      "WWWAuthenticateTests/unauthorizedCarriesChallenges()",
+      "WWWAuthenticateTests/valuesCaseSensitive()"
+    ]
+  },
+  "quotednoclose": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/bearerChallenge()",
+      "WWWAuthenticateTests/caseInsensitive()",
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()",
+      "WWWAuthenticateTests/proxyAuthenticationRequiredCarriesChallenges()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/sameParameterInTwoChallenges()",
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/spaceThenEmptyElement()",
+      "WWWAuthenticateTests/token68Challenge()",
+      "WWWAuthenticateTests/tokenValue()",
+      "WWWAuthenticateTests/twoLines()",
+      "WWWAuthenticateTests/unauthorizedCarriesChallenges()",
+      "WWWAuthenticateTests/valuesCaseSensitive()"
+    ]
+  },
+  "quotedbackslashkept": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextPropertyTests/realmRoundTrip()",
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationPropertyTests/anySpelling()",
+      "AuthenticationPropertyTests/challengesRoundTrip()",
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/serialization()"
+    ]
+  },
+  "quotedpairdropped": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextPropertyTests/realmRoundTrip()",
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationPropertyTests/anySpelling()",
+      "AuthenticationPropertyTests/challengesRoundTrip()",
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/serialization()"
+    ]
+  },
+  "quotedpairanybyte": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/malformed(fieldValue:)"
+    ]
+  },
+  "quotedtextquotable": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/bearerChallenge()",
+      "WWWAuthenticateTests/caseInsensitive()",
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()",
+      "WWWAuthenticateTests/proxyAuthenticationRequiredCarriesChallenges()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/sameParameterInTwoChallenges()",
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/spaceThenEmptyElement()",
+      "WWWAuthenticateTests/token68Challenge()",
+      "WWWAuthenticateTests/tokenValue()",
+      "WWWAuthenticateTests/twoLines()",
+      "WWWAuthenticateTests/unauthorizedCarriesChallenges()",
+      "WWWAuthenticateTests/valuesCaseSensitive()"
+    ]
+  },
+  "quotedtextnoobstext": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)"
+    ]
+  },
+  "tokenorquotedalwaystoken": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/bearerChallenge()",
+      "WWWAuthenticateTests/caseInsensitive()",
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()",
+      "WWWAuthenticateTests/proxyAuthenticationRequiredCarriesChallenges()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/sameParameterInTwoChallenges()",
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/spaceThenEmptyElement()",
+      "WWWAuthenticateTests/token68Challenge()",
+      "WWWAuthenticateTests/tokenValue()",
+      "WWWAuthenticateTests/twoLines()",
+      "WWWAuthenticateTests/unauthorizedCarriesChallenges()",
+      "WWWAuthenticateTests/valuesCaseSensitive()"
+    ]
+  },
+  "tokenorquotedalwaysquoted": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "WWWAuthenticateTests/caseInsensitive()",
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/tokenValue()"
+    ]
+  },
+  "startspaceoptional": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()",
+      "WWWAuthenticateTests/oneSchemeAlone()",
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/twoLines()"
+    ]
+  },
+  "startalonetakesparameters": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "WWWAuthenticateTests/malformed(fieldValue:)"
+    ]
+  },
+  "starttoken68never": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/token68Challenge()",
+      "WWWAuthenticateTests/token68EndingInEquals(fieldValue:)"
+    ]
+  },
+  "starttoken68anyend": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/bearerChallenge()",
+      "WWWAuthenticateTests/caseInsensitive()",
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()",
+      "WWWAuthenticateTests/proxyAuthenticationRequiredCarriesChallenges()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/sameParameterInTwoChallenges()",
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/token68Challenge()",
+      "WWWAuthenticateTests/tokenValue()",
+      "WWWAuthenticateTests/twoLines()",
+      "WWWAuthenticateTests/unauthorizedCarriesChallenges()",
+      "WWWAuthenticateTests/valuesCaseSensitive()"
+    ]
+  },
+  "starttoken68notatend": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "WWWAuthenticateTests/token68EndingInEquals(fieldValue:)"
+    ]
+  },
+  "starttoken68notbeforecomma": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/token68Challenge()",
+      "WWWAuthenticateTests/token68EndingInEquals(fieldValue:)"
+    ]
+  },
+  "starttoken68nows": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "WWWAuthenticateTests/token68EndingInEquals(fieldValue:)"
+    ]
+  },
+  "starttoken68unread": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/token68Challenge()",
+      "WWWAuthenticateTests/token68EndingInEquals(fieldValue:)"
+    ]
+  },
+  "startparameteranybyte": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "WWWAuthenticateTests/spaceThenEmptyElement()"
+    ]
+  },
+  "startemptytakesnone": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "WWWAuthenticateTests/spaceThenEmptyElement()"
+    ]
+  },
+  "startparameterdropped": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextPropertyTests/realmRoundTrip()",
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "AuthenticationPropertyTests/anySpelling()",
+      "AuthenticationPropertyTests/challengesRoundTrip()",
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/bearerChallenge()",
+      "WWWAuthenticateTests/caseInsensitive()",
+      "WWWAuthenticateTests/duplicateParameter()",
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()",
+      "WWWAuthenticateTests/proxyAuthenticationRequiredCarriesChallenges()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/sameParameterInTwoChallenges()",
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/token68Challenge()",
+      "WWWAuthenticateTests/twoLines()",
+      "WWWAuthenticateTests/unauthorizedCarriesChallenges()",
+      "WWWAuthenticateTests/valuesCaseSensitive()"
+    ]
+  },
+  "elementneverparameter": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "WWWAuthenticateTests/bearerChallenge()",
+      "WWWAuthenticateTests/caseInsensitive()",
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()",
+      "WWWAuthenticateTests/proxyAuthenticationRequiredCarriesChallenges()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/spaceThenEmptyElement()",
+      "WWWAuthenticateTests/unauthorizedCarriesChallenges()"
+    ]
+  },
+  "elementalwaysparameter": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/nonCanonicalSentCanonical()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "QuotedStringPropertyTests/authenticationParameterMatchesGrammar()",
+      "WWWAuthenticateTests/bearerChallenge()",
+      "WWWAuthenticateTests/caseInsensitive()",
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()",
+      "WWWAuthenticateTests/oneSchemeAlone()",
+      "WWWAuthenticateTests/proxyAuthenticationRequiredCarriesChallenges()",
+      "WWWAuthenticateTests/quotedPairs(fieldValue:expected:)",
+      "WWWAuthenticateTests/rfcExample()",
+      "WWWAuthenticateTests/sameParameterInTwoChallenges()",
+      "WWWAuthenticateTests/serialization()",
+      "WWWAuthenticateTests/spaceThenEmptyElement()",
+      "WWWAuthenticateTests/token68Challenge()",
+      "WWWAuthenticateTests/token68EndingInEquals(fieldValue:)",
+      "WWWAuthenticateTests/tokenValue()",
+      "WWWAuthenticateTests/twoLines()",
+      "WWWAuthenticateTests/unauthorizedCarriesChallenges()",
+      "WWWAuthenticateTests/valuesCaseSensitive()"
+    ]
+  },
+  "elementnobws": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "WWWAuthenticateTests/emptyElementsAndWhitespace()"
+    ]
   }
 }

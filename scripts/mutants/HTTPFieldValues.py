@@ -6,9 +6,12 @@
 # note here saying why it is equivalent to the original.
 #
 # The mutants cover Allow, ContentRange, Upgrade, the HTTP-date's 1900 floor (RFC 5322 §3.3), how
-# HTTPFields.value(_:context:) joins lines, and the obs-text path (ISOLatin1FieldValue, RFC 9110
-# §5.5). The rest of the module (the rest of RetryAfter, the authentication grammar, the HTTP-date
-# and list parsers) carries over with its tests unchanged; its mutants are a follow-up.
+# HTTPFields.value(_:context:) joins lines, the obs-text path (ISOLatin1FieldValue, RFC 9110 §5.5),
+# and the parsers that choose each step from the next byte: quoted-string (§5.6.4), token or
+# quoted-string, a challenge's start after its scheme, and a challenge list's element (§11.3,
+# §11.6.1). The rest of the module (the rest of RetryAfter, the rest of the authentication
+# grammar, the HTTP-date and list parsers) carries over with its tests unchanged; its mutants are a
+# follow-up.
 #
 # WWWAuthenticate's and ProxyAuthenticate's equality and hashing are synthesized, so the flag's part
 # in them has no code to plant a bug in; the flag's default and the initializer that sets it do,
@@ -32,6 +35,10 @@ V = "HTTPFields+HTTPFieldValue.swift"
 F = "ISOLatin1FlaggedFieldValue.swift"
 W = "Authentication/WWWAuthenticate.swift"
 X = "Authentication/ProxyAuthenticate.swift"
+Q = "Parsing/QuotedString.swift"
+O = "Parsing/TokenOrQuotedString.swift"
+S = "Authentication/AuthenticationInformation.swift"
+C = "Authentication/Challenge.swift"
 
 MUTANTS = [
     Mutant("allowuppercased", A, "HTTPRequest.Method($0)", "HTTPRequest.Method($0.uppercased())"),
@@ -83,4 +90,33 @@ MUTANTS = [
     Mutant("proxyflagdefault", X, "false", "true"),
     Mutant("proxyinitunflagged", X, "try self.init(flaggingISOLatin1FieldValue: fieldValue, context: context)", "try self.init(fieldValue, context: context)", mode="stmt"),
     Mutant("proxybytesnil", X, "flaggedISOLatin1FieldValueBytes", "[UInt8]?.none"),
+    # Quoted-string: the opening and closing quotes, a quoted-pair's backslash and escaped byte,
+    # and the qdtext run.
+    Mutant("quotednoopen", Q, r'try "\"".utf8.parse(&input)', "", mode="stmt", nth=0),
+    Mutant("quotednoclose", Q, r'try "\"".utf8.parse(&input)', "", mode="stmt", nth=1),
+    Mutant("quotedbackslashkept", Q, r'try "\\".utf8.parse(&input)', r'text.append(0x5C); try "\\".utf8.parse(&input)', mode="stmt"),
+    Mutant("quotedpairdropped", Q, "text.append(contentsOf: try Prefix(1, while: { (byte: UInt8) in byte.isQuotable }).parse(&input))", "try Skip { Prefix<Substring.UTF8View>(1, while: { (escaped: UInt8) in escaped.isQuotable }) }.parse(&input)", mode="stmt"),
+    Mutant("quotedpairanybyte", Q, "byte.isQuotable", "true"),
+    Mutant("quotedtextquotable", Q, "byte.isQuotedTextCharacter", "byte.isQuotable"),
+    Mutant("quotedtextnoobstext", Q, "byte.isQuotedTextCharacter", "(byte.isQuotedTextCharacter && byte < 0x80)"),
+    # Token or quoted-string: the first byte picks the rule.
+    Mutant("tokenorquotedalwaystoken", O, 'input.first == UInt8(ascii: "\\"")', "false"),
+    Mutant("tokenorquotedalwaysquoted", O, 'input.first == UInt8(ascii: "\\"")', "true"),
+    # A challenge's start after its scheme: the space, the token68 and where it must end, and the
+    # first auth-param.
+    Mutant("startspaceoptional", S, 'input.first == UInt8(ascii: " ")', "true"),
+    Mutant("startalonetakesparameters", S, "InformationStart(information: .parameters([]), takesParameters: false)", "InformationStart(information: .parameters([]), takesParameters: !false)"),
+    Mutant("starttoken68never", S, "byte.isToken68Character", "false"),
+    Mutant("starttoken68anyend", S, 'end.isEmpty || end.first == UInt8(ascii: ",")', "true"),
+    Mutant("starttoken68notatend", S, 'end.isEmpty || end.first == UInt8(ascii: ",")', 'end.first == UInt8(ascii: ",")'),
+    Mutant("starttoken68notbeforecomma", S, 'end.isEmpty || end.first == UInt8(ascii: ",")', "end.isEmpty"),
+    Mutant("starttoken68nows", S, "try OptionalWhitespace().parse(&end)", "", mode="stmt"),
+    Mutant("starttoken68unread", S, "input = rest", "", mode="stmt"),
+    Mutant("startparameteranybyte", S, "byte.isTokenCharacter", "true"),
+    Mutant("startemptytakesnone", S, "InformationStart(information: .parameters([]), takesParameters: true)", "InformationStart(information: .parameters([]), takesParameters: !true)"),
+    Mutant("startparameterdropped", S, ".parameters([parameter])", ".parameters([])"),
+    # A challenge list's element: the `=` after the token and the BWS before it pick an auth-param.
+    Mutant("elementneverparameter", C, 'rest.first == UInt8(ascii: "=")', "false"),
+    Mutant("elementalwaysparameter", C, 'rest.first == UInt8(ascii: "=")', "true"),
+    Mutant("elementnobws", C, "try OptionalWhitespace().parse(&rest)", "", mode="stmt"),
 ]
