@@ -88,11 +88,11 @@ public struct HTTPServerError: HTTPError {
     ///
     /// - Parameters:
     ///   - request: The request that was answered, as it was sent, or `nil` to leave it out.
-    ///   - invalidStatusResponse: The response, whose status code is below 100 or above 599.
+    ///   - response: The response, whose status code is below 100 or above 599.
     ///   - data: The response's body, or `nil` to leave it out.
     ///   - url: The URL the response came from: the one a redirect ended at, or the request's
     ///     URL when it wasn't redirected (RFC 3986 §5.1.3); `nil` to leave it out.
-    /// - Throws: ``NotServerErrorStatus`` when `invalidStatusResponse`'s status is 100 through 599,
+    /// - Throws: ``NotServerErrorStatus`` when `response`'s status is 100 through 599,
     ///   a valid code, which ``init(request:response:data:url:)`` or
     ///   ``HTTPClientError/init(request:response:data:url:)`` takes when it is an error status.
     public init(
