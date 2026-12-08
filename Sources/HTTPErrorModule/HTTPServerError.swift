@@ -20,12 +20,15 @@ import HTTPTypes
 /// }
 /// ```
 public struct HTTPServerError: HTTPError {
-    /// The error's status, 500 through 599.
+    /// The error's status, 500 through 599: 500 for a response whose status code is invalid.
     public let status: HTTPResponse.Status
     /// The request that was answered, as it was sent; `nil` for a constant or when the client
     /// didn't keep it.
     public let request: HTTPRequest?
-    /// The response that carried the status; `nil` for a constant.
+    /// The response that carried the status, as it was received; `nil` for a constant.
+    ///
+    /// For an error made with ``init(request:invalidStatusResponse:data:url:)``, its status is the
+    /// invalid code that arrived, not the error's ``status``.
     public let response: HTTPResponse?
     /// The response's body; `nil` for a constant or when the client didn't read it.
     public let data: Data?
@@ -68,20 +71,53 @@ public struct HTTPServerError: HTTPError {
         url: URL? = nil
     ) throws(NotServerErrorStatus) {
         guard response.status.kind == .serverError else { throw NotServerErrorStatus() }
-        status = response.status
+        self.init(status: response.status, request: request, response: response, data: data, url: url)
+    }
+
+    /// Makes a 500 error for a `response` to `request` whose status code is outside 100 through
+    /// 599, with its body and the URL it came from.
+    ///
+    /// RFC 9110 §15 has a client treat a response with an invalid status code as a 500 (Internal
+    /// Server Error). The error's ``status`` is 500, so it matches
+    /// ``internalServerError``, and its ``response`` is the one received, so the caller can still
+    /// see the code that arrived:
+    ///
+    /// ```swift
+    /// let error = try HTTPServerError(invalidStatusResponse: HTTPResponse(status: 600))
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - request: The request that was answered, as it was sent, or `nil` to leave it out.
+    ///   - invalidStatusResponse: The response, whose status code is below 100 or above 599.
+    ///   - data: The response's body, or `nil` to leave it out.
+    ///   - url: The URL the response came from: the one a redirect ended at, or the request's
+    ///     URL when it wasn't redirected (RFC 3986 §5.1.3); `nil` to leave it out.
+    /// - Throws: ``NotServerErrorStatus`` when `invalidStatusResponse`'s status is 100 through 599,
+    ///   a valid code, which ``init(request:response:data:url:)`` or
+    ///   ``HTTPClientError/init(request:response:data:url:)`` takes when it is an error status.
+    public init(
+        request: HTTPRequest? = nil,
+        invalidStatusResponse response: HTTPResponse,
+        data: Data? = nil,
+        url: URL? = nil
+    ) throws(NotServerErrorStatus) {
+        guard response.status.kind == .invalid else { throw NotServerErrorStatus() }
+        self.init(status: .internalServerError, request: request, response: response, data: data, url: url)
+    }
+
+    /// The error with `status`, carrying what is given; a constant carries nothing.
+    private init(
+        status: HTTPResponse.Status,
+        request: HTTPRequest? = nil,
+        response: HTTPResponse? = nil,
+        data: Data? = nil,
+        url: URL? = nil
+    ) {
+        self.status = status
         self.request = request
         self.response = response
         self.data = data
         self.url = url
-    }
-
-    /// The constant for `status`, carrying nothing.
-    private init(status: HTTPResponse.Status) {
-        self.status = status
-        request = nil
-        response = nil
-        data = nil
-        url = nil
     }
 
     /// Whether the two have the same status, whatever they carry.

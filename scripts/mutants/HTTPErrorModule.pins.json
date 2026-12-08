@@ -293,6 +293,79 @@
       "HTTPServerErrorTests/madeFromUnregisteredCode(expectedCode:)"
     ]
   },
+  "invalidguardinverted": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorInvalidStatusTests/caughtAsInternalServerError(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatus(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatusResponseAlone(code:)",
+      "HTTPServerErrorInvalidStatusTests/validStatusThrows(code:)",
+      "HTTPServerErrorPropertyTests/invalidStatusInitializerMatchesInvalidCodes()"
+    ]
+  },
+  "invalidguardnofloor": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorInvalidStatusTests/caughtAsInternalServerError(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatus(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatusResponseAlone(code:)",
+      "HTTPServerErrorPropertyTests/invalidStatusInitializerMatchesInvalidCodes()"
+    ]
+  },
+  "invalidguardnoceiling": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorInvalidStatusTests/caughtAsInternalServerError(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatus(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatusResponseAlone(code:)",
+      "HTTPServerErrorPropertyTests/invalidStatusInitializerMatchesInvalidCodes()"
+    ]
+  },
+  "invalidguardserver": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorInvalidStatusTests/caughtAsInternalServerError(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatus(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatusResponseAlone(code:)",
+      "HTTPServerErrorInvalidStatusTests/validStatusThrows(code:)",
+      "HTTPServerErrorPropertyTests/invalidStatusInitializerMatchesInvalidCodes()"
+    ]
+  },
+  "invalidstatuskept": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorInvalidStatusTests/caughtAsInternalServerError(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatus(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatusResponseAlone(code:)",
+      "HTTPServerErrorPropertyTests/invalidStatusInitializerMatchesInvalidCodes()"
+    ]
+  },
+  "invalidstatusunavailable": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorInvalidStatusTests/caughtAsInternalServerError(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatus(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatusResponseAlone(code:)",
+      "HTTPServerErrorPropertyTests/invalidStatusInitializerMatchesInvalidCodes()"
+    ]
+  },
+  "invalidrequestdropped": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatus(code:)"
+    ]
+  },
+  "invalidresponsedropped": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatus(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatusResponseAlone(code:)"
+    ]
+  },
+  "invaliddatadropped": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatus(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatusResponseAlone(code:)"
+    ]
+  },
+  "invalidurlwrong": {
+    "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatus(code:)",
+      "HTTPServerErrorInvalidStatusTests/madeFromInvalidStatusResponseAlone(code:)"
+    ]
+  },
   "serverrequestdropped": {
     "//Tests/HTTPErrorModuleTests:HTTPErrorModuleTests": [
       "HTTPServerErrorTests/madeDescription()",

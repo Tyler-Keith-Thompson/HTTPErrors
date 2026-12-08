@@ -88,6 +88,15 @@ and servers share.
   through 599 an `HTTPServerError`, registered or not. Rejected: `Status` helpers that build the
   matching error type (a second spelling of the initializers, and the statuses alone lack the
   request and response an error carries).
+- D8. An exception to D7: `HTTPServerError` has a second throwing initializer,
+  `init(request:invalidStatusResponse:data:url:)`, for a response whose status code is below 100 or
+  above 599. RFC 9110 §15 has a client treat that response as a 500, so the error's `status` is 500
+  while its `response` keeps the code that arrived, and it matches `.internalServerError`. It
+  throws `NotServerErrorStatus` for a valid code (100 through 599). RESTService throws this error
+  today (REST-107) and must keep doing so once it re-exports this package (D3). Rejected: letting
+  the main initializer take invalid codes (a 600 would silently become a 500 where the caller
+  passed what it thought was a 5xx) and leaving it to RESTService (it would need its own error
+  type, breaking the re-export).
 
 ## Open questions
 None.
