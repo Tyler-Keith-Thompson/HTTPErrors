@@ -5,9 +5,14 @@
 # rather than an expression. Every mutant must be caught; one that survives needs a test, or a
 # note here saying why it is equivalent to the original.
 #
-# The mutants cover Allow, ContentRange, Upgrade and the HTTP-date's 1900 floor (RFC 5322 §3.3).
-# The rest of the module (HTTPFieldValue, the rest of RetryAfter, the authentication fields, the
-# HTTP-date and list parsers) carries over with its tests unchanged; its mutants are a follow-up.
+# The mutants cover Allow, ContentRange, Upgrade, the HTTP-date's 1900 floor (RFC 5322 §3.3), how
+# HTTPFields.value(_:context:) joins lines, and the obs-text path (ISOLatin1FieldValue, RFC 9110
+# §5.5). The rest of the module (the rest of RetryAfter, the authentication grammar, the HTTP-date
+# and list parsers) carries over with its tests unchanged; its mutants are a follow-up.
+#
+# WWWAuthenticate's and ProxyAuthenticate's equality and hashing are synthesized, so the flag's part
+# in them has no code to plant a bug in; the flag's default and the initializer that sets it do,
+# and the inequality tests catch those.
 #
 # Known equivalent mutants (they survive by design): none.
 #
@@ -23,6 +28,10 @@ U = "Upgrade/Upgrade.swift"
 P = "Upgrade/Upgrade.Product.swift"
 D = "Dates/Date+HTTPDate.swift"
 T = "RetryAfter/RetryAfter.swift"
+V = "HTTPFields+HTTPFieldValue.swift"
+F = "ISOLatin1FlaggedFieldValue.swift"
+W = "Authentication/WWWAuthenticate.swift"
+X = "Authentication/ProxyAuthenticate.swift"
 
 MUTANTS = [
     Mutant("allowuppercased", A, "HTTPRequest.Method($0)", "HTTPRequest.Method($0.uppercased())"),
@@ -54,4 +63,24 @@ MUTANTS = [
     # Restores the year-0000 floor: a date before 1900 is sent as written.
     Mutant("datefloor0000", D, "GregorianDateTime.earliestGeneratedSecondsSince1970", "GregorianDateTime.earliestSecondsSince1970"),
     Mutant("retryafterunfloored", T, "RetryAfter.httpDate($0.httpDatePrecision)", "RetryAfter.httpDate($0)"),
+    # Lines joined for every type: Cookie's separator, and every line rather than the first.
+    Mutant("cookiecomma", V, 'Value.fieldName == .cookie ? "; " : ", "', '", "'),
+    Mutant("joinfirstonly", V, "fields.count == 1", "true"),
+    # The obs-text path: which fields take it, how their bytes become text, and how it is sent.
+    Mutant("isolatin1nevercast", V, "Value.self as? any ISOLatin1FieldValue.Type", "Optional<any ISOLatin1FieldValue.Type>.none"),
+    Mutant("isolatin1forutf8", V, "!fields.allSatisfy(\\.isUTF8)", "true"),
+    Mutant("setvaluesendsutf8", V, "[HTTPField(name: Value.fieldName, value: bytes)]", "[HTTPField(name: Value.fieldName, value: value.fieldValue)]"),
+    Mutant("isutf8asciionly", V, "!transcode(bytes.makeIterator(), from: UTF8.self, to: UTF32.self, stoppingOnError: true, into: { _ in })", "false"),
+    Mutant("isutf8always", V, "bytes.allSatisfy { $0 < 0x80 }", "true"),
+    Mutant("isolatin1separator", V, "separator.unicodeScalars", '",".unicodeScalars'),
+    Mutant("isolatin1scalarascii", V, "Unicode.Scalar($0)", "Unicode.Scalar($0 & 0x7F)"),
+    Mutant("isolatin1bytesascii", F, "scalar.value <= 0xFF", "scalar.value <= 0x7F"),
+    Mutant("flagnotset", F, "isISOLatin1 = true", "isISOLatin1 = false", mode="stmt"),
+    Mutant("bytesunflagged", F, "isISOLatin1 ? fieldValue.isoLatin1Bytes : nil", "fieldValue.isoLatin1Bytes"),
+    Mutant("wwwflagdefault", W, "false", "true"),
+    Mutant("wwwinitunflagged", W, "try self.init(flaggingISOLatin1FieldValue: fieldValue, context: context)", "try self.init(fieldValue, context: context)", mode="stmt"),
+    Mutant("wwwbytesnil", W, "flaggedISOLatin1FieldValueBytes", "[UInt8]?.none"),
+    Mutant("proxyflagdefault", X, "false", "true"),
+    Mutant("proxyinitunflagged", X, "try self.init(flaggingISOLatin1FieldValue: fieldValue, context: context)", "try self.init(fieldValue, context: context)", mode="stmt"),
+    Mutant("proxybytesnil", X, "flaggedISOLatin1FieldValueBytes", "[UInt8]?.none"),
 ]

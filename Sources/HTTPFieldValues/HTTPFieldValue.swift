@@ -32,6 +32,13 @@ import HTTPTypes
 /// the joined text can't be split back into its lines. A type for `Set-Cookie` parses one line at
 /// a time instead, from `headerFields[values: .setCookie]`, rather than through
 /// ``HTTPTypes/HTTPFields/value(_:context:)``.
+///
+/// A field value may hold bytes from 0x80 through 0xFF, obs-text, which RFC 9110 §5.5 has a
+/// recipient "treat ... as opaque data". When those bytes aren't UTF-8, ``init(_:context:)`` gets
+/// each one as U+FFFD, the replacement character, since a `String` holds only UTF-8. A type whose
+/// grammar carries obs-text conforms to ``ISOLatin1FieldValue`` as well, which reads such a field
+/// as ISO-8859-1 text and sends it back in ISO-8859-1, each character as the byte of the same
+/// number.
 public protocol HTTPFieldValue: Hashable, Sendable {
     /// What parsing needs besides the field's text, such as when the message arrived; `Void` for a
     /// field whose text is all it needs.

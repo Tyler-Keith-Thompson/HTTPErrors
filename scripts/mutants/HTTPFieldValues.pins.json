@@ -161,5 +161,185 @@
       "RetryAfterTests/httpDateRange(fieldValue:secondsSince1970:)",
       "RetryAfterTests/parsesBefore1900(fieldValue:)"
     ]
+  },
+  "cookiecomma": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "HTTPFieldValueTests/cookieOnTwoLines()",
+      "ISOLatin1FieldValueTests/isoLatin1CookieLines()"
+    ]
+  },
+  "joinfirstonly": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AllowTests/twoLines()",
+      "ContentRangeTests/twoLines()",
+      "HTTPFieldValueTests/cookieOnTwoLines()",
+      "HTTPFieldValueTests/listValuedOnSeveralLines()",
+      "HTTPFieldValueTests/setCookieOnTwoLines()",
+      "HTTPFieldValueTests/singleValuedOnTwoLines()",
+      "ISOLatin1FieldValueTests/otherTypesGetReplacementCharacters()",
+      "UpgradeTests/twoLines()",
+      "WWWAuthenticateTests/twoLines()"
+    ]
+  },
+  "isolatin1nevercast": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextPropertyTests/realmRoundTrip()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "ISOLatin1FieldValueTests/isoLatin1CookieLines()",
+      "ISOLatin1FieldValueTests/isoLatin1Malformed()",
+      "ISOLatin1FieldValueTests/isoLatin1Read()",
+      "ISOLatin1FieldValueTests/isoLatin1TwoLines()",
+      "ISOLatin1FieldValueTests/setValueSendsBytes()",
+      "ISOLatin1FieldValueTests/truncatedSequence()",
+      "ISOLatin1FieldValueTests/unequalToUTF8()"
+    ]
+  },
+  "isolatin1forutf8": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "ISOLatin1FieldValueTests/asciiReachesPlainInitializer()",
+      "ISOLatin1FieldValueTests/unequalToUTF8()",
+      "ISOLatin1FieldValueTests/utf8ReachesPlainInitializer()"
+    ]
+  },
+  "setvaluesendsutf8": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextPropertyTests/realmRoundTrip()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "ISOLatin1FieldValueTests/setValueSendsBytes()"
+    ]
+  },
+  "isutf8asciionly": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "ISOLatin1FieldValueTests/unequalToUTF8()",
+      "ISOLatin1FieldValueTests/utf8ReachesPlainInitializer()"
+    ]
+  },
+  "isutf8always": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextPropertyTests/realmRoundTrip()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "ISOLatin1FieldValueTests/isoLatin1CookieLines()",
+      "ISOLatin1FieldValueTests/isoLatin1Malformed()",
+      "ISOLatin1FieldValueTests/isoLatin1Read()",
+      "ISOLatin1FieldValueTests/isoLatin1TwoLines()",
+      "ISOLatin1FieldValueTests/setValueSendsBytes()",
+      "ISOLatin1FieldValueTests/truncatedSequence()",
+      "ISOLatin1FieldValueTests/unequalToUTF8()"
+    ]
+  },
+  "isolatin1separator": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "ISOLatin1FieldValueTests/isoLatin1CookieLines()",
+      "ISOLatin1FieldValueTests/isoLatin1TwoLines()"
+    ]
+  },
+  "isolatin1scalarascii": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1Malformed()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/otherParameterValue()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()",
+      "ISOLatin1FieldValueTests/isoLatin1CookieLines()",
+      "ISOLatin1FieldValueTests/isoLatin1Malformed()",
+      "ISOLatin1FieldValueTests/isoLatin1Read()",
+      "ISOLatin1FieldValueTests/isoLatin1TwoLines()",
+      "ISOLatin1FieldValueTests/setValueSendsBytes()",
+      "ISOLatin1FieldValueTests/truncatedSequence()",
+      "ISOLatin1FieldValueTests/unequalToUTF8()"
+    ]
+  },
+  "isolatin1bytesascii": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextPropertyTests/realmRoundTrip()",
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()"
+    ]
+  },
+  "flagnotset": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextPropertyTests/realmRoundTrip()",
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()"
+    ]
+  },
+  "bytesunflagged": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()",
+      "AuthenticationObsTextTests/utf8Unchanged()"
+    ]
+  },
+  "wwwflagdefault": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/utf8Unchanged()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()"
+    ]
+  },
+  "wwwinitunflagged": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextPropertyTests/realmRoundTrip()",
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/wwwAuthenticateUnequalToUTF8()"
+    ]
+  },
+  "wwwbytesnil": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextPropertyTests/realmRoundTrip()",
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/multipleLines()",
+      "AuthenticationObsTextTests/wwwAuthenticateRoundTrip()"
+    ]
+  },
+  "proxyflagdefault": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()",
+      "AuthenticationObsTextTests/proxyUTF8Unchanged()"
+    ]
+  },
+  "proxyinitunflagged": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()",
+      "AuthenticationObsTextTests/proxyAuthenticateUnequalToUTF8()"
+    ]
+  },
+  "proxybytesnil": {
+    "//Tests/HTTPFieldValuesTests:HTTPFieldValuesTests": [
+      "AuthenticationObsTextTests/isoLatin1InitializerFlags()",
+      "AuthenticationObsTextTests/proxyAuthenticateRoundTrip()"
+    ]
   }
 }

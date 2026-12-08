@@ -10,6 +10,10 @@ public struct AuthenticationParameter: Hashable, Sendable {
     public let name: String
     /// The parameter's value, without the quotes and backslashes a quoted-string sends it with
     /// (RFC 9110 §5.6.4).
+    ///
+    /// In a challenge read from a field whose bytes aren't all UTF-8, each obs-text byte of a
+    /// quoted-string is the character of the same number, U+0080 through U+00FF, as
+    /// ``ISOLatin1FieldValue`` describes.
     public let value: String
 
     /// A parameter named `name` with `value`.

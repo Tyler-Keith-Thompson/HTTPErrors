@@ -63,6 +63,7 @@ func user(at url: URL, answeredWith status: HTTPResponse.Status) throws -> Data?
 ### Header fields
 
 - ``/HTTPFieldValues/HTTPFieldValue``
+- ``/HTTPFieldValues/ISOLatin1FieldValue``
 - ``/HTTPFieldValues/RetryAfter``
 - ``/HTTPFieldValues/WWWAuthenticate``
 - ``/HTTPFieldValues/ProxyAuthenticate``
